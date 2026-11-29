@@ -10,6 +10,7 @@ import DownloadPage from './routes/public/DownloadPage';
 import ActivatePage from './routes/public/ActivatePage';
 import SupportPage from './routes/public/SupportPage';
 import PrivacyPage from './routes/public/PrivacyPage';
+import TermsPage from './routes/public/TermsPage';
 import ProfilesPage from './routes/user/ProfilesPage';
 import AddonsUpstreamsPage from './routes/admin/AddonsUpstreamsPage';
 import CloudPage from './routes/cloud/CloudPage';
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="/contact" element={<SupportPage />} />
           <Route path="/support" element={<SupportPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
 
           {/* User */}
           <Route path="/profiles" element={<UserRoute><ProfilesPage /></UserRoute>} />

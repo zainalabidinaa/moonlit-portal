@@ -286,7 +286,7 @@ export default function CloudPage() {
       <footer className="flex flex-wrap justify-between gap-2.5 border-t border-border px-5 py-5 text-xs text-faint sm:px-9">
         <span>© 2026 Axis</span>
         <span className="flex gap-3">
-          <a className="hover:text-text" href="https://trymoonlit.app/terms">Terms</a>
+          <a className="hover:text-text" href="https://tryaxis.io/terms">Terms</a>
           <a className="hover:text-text" href="https://tryaxis.io/privacy">Privacy</a>
           <a className="hover:text-text" href="https://tryaxis.io/support">Support</a>
         </span>
