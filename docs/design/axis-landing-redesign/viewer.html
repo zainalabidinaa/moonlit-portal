@@ -1,0 +1,87 @@
+<title>Axis Landing Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a quiet viewing bench; the redesigned page sits in a desktop frame and a phone frame */
+:root{
+  --bg:#0e0d0c; --panel:#171513; --line:#2a2622; --text:#f1ece4; --muted:#9c958b; --accent:#7fb4ff;
+  --display:"Archivo",Geist,system-ui,sans-serif; --body:Geist,system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){ --bg:#ecebe8; --panel:#ffffff; --line:#d6d3ce; --text:#16140f; --muted:#5f5a52; --accent:#2f62c7; color-scheme:light } }
+:root[data-theme="light"]{ --bg:#ecebe8; --panel:#ffffff; --line:#d6d3ce; --text:#16140f; --muted:#5f5a52; --accent:#2f62c7; color-scheme:light }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:15px/1.5 var(--body);margin:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding-block:18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
+h1{font:800 22px/1.1 var(--display);font-stretch:110%;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:13.5px;margin:2px 0 0}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{font:600 13.5px var(--body);color:var(--muted);background:none;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+figure{margin:0;display:grid;gap:10px;justify-items:center;min-width:0;max-width:100%}
+figcaption{color:var(--muted);font-size:12.5px}
+.desk{width:min(100%,1180px)}
+.desk .win{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.chrome{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.chrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.chrome span{margin-left:12px;font-size:12px;color:var(--muted)}
+.scaler{position:relative;width:100%;overflow:hidden}
+.scaler iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#0b0a09}
+.phone{width:390px;max-width:100%;justify-items:stretch}
+.phone figcaption{justify-self:center}
+.phone .shell{width:100%;border-radius:46px;padding:12px;background:#050505;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(0,0,0,.7);max-width:100%}
+.phone .screen{width:100%;border-radius:34px;overflow:hidden;position:relative}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&family=Geist:wght@400;600&display=swap">
+
+<header class="bar">
+  <div>
+    <h1>Axis landing page redesign</h1>
+    <p class="sub">Not deployed. Turn the dial: drag it, scroll over it, or click a name.</p>
+  </div>
+  <div class="seg" role="group" aria-label="Preview size">
+    <button id="m-both" data-m="both" aria-pressed="true">Both</button>
+    <button id="m-desktop" data-m="desktop" aria-pressed="false">Desktop</button>
+    <button id="m-phone" data-m="phone" aria-pressed="false">Phone</button>
+  </div>
+</header>
+
+<main class="stage">
+  <figure class="desk" id="deskFig">
+    <div class="win">
+      <div class="chrome"><i></i><i></i><i></i><span>tryaxis.io · 1440 × 900</span></div>
+      <div class="scaler" id="deskScaler"><iframe id="deskFrame" title="Desktop preview" src="index.html" width="1440" height="900"></iframe></div>
+    </div>
+    <figcaption>Desktop, scaled to fit. Scroll inside the frame.</figcaption>
+  </figure>
+  <figure class="phone" id="phoneFig">
+    <div class="shell"><div class="screen scaler" id="phoneScaler"><iframe id="phoneFrame" title="Phone preview" src="index.html" width="390" height="844"></iframe></div></div>
+    <figcaption>iPhone, 390 × 844</figcaption>
+  </figure>
+</main>
+
+<script>
+const fit = (scaler, frame, w, h) => {
+  const s = Math.min(1, scaler.clientWidth / w);
+  frame.style.transform = `scale(${s})`;
+  scaler.style.height = (h * s) + 'px';
+};
+const layout = () => {
+  fit(document.getElementById('deskScaler'), document.getElementById('deskFrame'), 1440, 900);
+  fit(document.getElementById('phoneScaler'), document.getElementById('phoneFrame'), 390, 844);
+};
+const setMode = (m) => {
+  if (!['both','desktop','phone'].includes(m)) m = 'both';
+  document.getElementById('deskFig').hidden = m === 'phone';
+  document.getElementById('phoneFig').hidden = m === 'desktop';
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  requestAnimationFrame(layout);
+};
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.m; setMode(b.dataset.m); }));
+addEventListener('hashchange', () => setMode(location.hash.slice(1)));
+addEventListener('resize', layout);
+new ResizeObserver(layout).observe(document.querySelector('.stage'));
+setMode(location.hash.slice(1));
+</script>
