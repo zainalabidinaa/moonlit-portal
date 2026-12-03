@@ -747,6 +747,7 @@ export default function HomePresetsPage() {
               <span className="mb-1 block text-xs font-medium text-faint">Locale tag</span>
               <input value={selectedPreset.locale_tag ?? ''} onChange={(e) => updatePreset({ locale_tag: e.target.value || null })}
                 placeholder="ar, tr, asian…"
+                title="A poster language code (ar, en, ko, tr…) forces that language's poster art for everyone on this preset, over their Poster Language setting. Other tags (e.g. asian) don't change posters."
                 className="w-full rounded-lg border border-border bg-bg px-3 py-1.5 font-mono text-sm text-text placeholder:text-faint focus:border-accent focus:outline-none" />
             </label>
             <div className="flex items-end gap-2">
