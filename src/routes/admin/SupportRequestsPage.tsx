@@ -183,7 +183,7 @@ export default function SupportRequestsPage() {
 
       {error && <p role="alert" className="mb-4 rounded-xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-sm text-red-300">{error}</p>}
 
-      <div className="grid min-h-[620px] overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_24px_80px_rgba(0,0,0,.2)] lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="grid min-h-[620px] overflow-hidden surface-raised rounded-2xl shadow-[0_24px_80px_rgba(0,0,0,.2)] lg:grid-cols-[340px_minmax(0,1fr)]">
         <aside className="border-b border-border lg:border-b-0 lg:border-r">
           <div className="flex gap-2 overflow-x-auto border-b border-border p-4">
             {(['all', 'waiting', 'closed'] as Filter[]).map(value => (

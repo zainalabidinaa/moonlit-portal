@@ -39,7 +39,7 @@ export default function PricingPage() {
 
       <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-[calc(var(--nav-h)+72px)] md:px-8 md:pt-[calc(var(--nav-h)+110px)]">
         <div className="mx-auto mb-14 grid max-w-[680px] justify-items-center gap-4 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[.12em] text-accent">Pricing</p>
+          <p className="kicker">Pricing</p>
           <h1 className="text-[clamp(40px,6vw,72px)] font-semibold leading-[1.05]">Simple, honest pricing.</h1>
           <p className="max-w-[36em] text-lg text-muted">Pick the plan that fits how you watch. Every plan includes the full curated catalog and every device.</p>
         </div>
@@ -49,7 +49,7 @@ export default function PricingPage() {
 
         <div className="mt-[72px]">
           <Reveal className="mb-9"><SectionHead kicker="Compare" title="What's in each plan." /></Reveal>
-          <div className="overflow-x-auto rounded-2xl border border-border bg-surface px-3 py-1.5">
+          <div className="overflow-x-auto surface-raised rounded-2xl px-3 py-1.5">
             <table className="w-full min-w-[640px] border-collapse text-[14.5px]">
               <thead>
                 <tr>

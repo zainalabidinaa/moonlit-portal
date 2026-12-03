@@ -148,7 +148,7 @@ export function JsonImport({ onImport }: Props) {
           ) : (
             <div className="flex flex-col gap-2">
               {images.map((img) => (
-                <div key={img.path} className="flex items-center gap-2.5 rounded-xl border border-border bg-surface p-2">
+                <div key={img.path} className="flex items-center gap-2.5 surface-raised rounded-xl p-2">
                   <img src={img.url} alt="" className="h-10 w-10 flex-none rounded-lg object-cover" />
                   <div className="min-w-0 flex-1">
                     <b className="block text-xs">{img.path}</b>

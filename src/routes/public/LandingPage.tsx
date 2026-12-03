@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { CollectionDial, DIAL_TONES, type DialStop } from '../../components/landing/CollectionDial';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Navbar } from '../../components/layout/Navbar';
@@ -13,60 +14,14 @@ import { PlansGrid } from '../../components/landing/PlansGrid';
 import { CtaBand } from '../../components/landing/CtaBand';
 import { AppleIcon, CheckIcon, GlobeIcon, PhoneIcon, TvIcon, WindowsIcon } from '../../components/landing/PlatformIcons';
 import { useTrending, posterUrl, backdropUrl } from '../../hooks/useTrending';
-import { useCollectionPreviews, type CollectionPreview } from '../../hooks/useCollectionPreviews';
+import { useCollectionPreviews } from '../../hooks/useCollectionPreviews';
 import { PLANS } from '../../lib/plans';
+import { Glow } from '../../components/ui/Glow';
 
 const heroMeta = [`From ${PLANS[1].price} a month`, 'No ads, cancel anytime', 'Up to 4 profiles'];
 
-/** "Tonight's collection": rotates through the real collections every 7s. */
-function TonightCard({ collections, posters }: { collections: CollectionPreview[]; posters: string[] }) {
-  const picks = useMemo(() => collections.slice(0, 6), [collections]);
-  const [i, setI] = useState(0);
-  const [swap, setSwap] = useState(false);
-
-  useEffect(() => {
-    if (picks.length < 2 || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => {
-      setSwap(true);
-      setTimeout(() => { setI((n) => (n + 1) % picks.length); setSwap(false); }, 450);
-    }, 7000);
-    return () => clearInterval(id);
-  }, [picks.length]);
-
-  const c = picks[i];
-  if (!c || posters.length < 3) return null;
-  // Decorative stack of real TMDB posters; the collection name is the real one.
-  const art = [0, 1, 2].map((j) => posters[(i * 3 + j) % posters.length]);
-  const groups = c.folders.length;
-
-  return (
-    <Link
-      to="/catalog"
-      className="mt-7 grid w-full max-w-[460px] grid-cols-[auto_1fr] items-center gap-3.5 rounded-[14px] border border-border-strong bg-[rgba(14,14,17,.62)] py-3 pl-3 pr-4 text-left backdrop-blur-xl"
-    >
-      <div className="relative h-[58px] w-[74px] flex-none">
-        {art.map((src, j) => (
-          <img
-            key={`${i}-${j}`}
-            src={src}
-            alt=""
-            className={`absolute bottom-0 aspect-[2/3] w-[38px] rounded-[5px] object-cover shadow-[0_8px_20px_-8px_rgba(0,0,0,1),0_0_0_1px_rgba(255,255,255,.1)] transition-opacity duration-500 ${swap ? 'opacity-0' : 'opacity-100'} ${
-              j === 0 ? 'left-0 -rotate-[8deg]' : j === 1 ? 'left-[18px] bottom-1 z-10' : 'left-9 rotate-[8deg]'
-            }`}
-          />
-        ))}
-      </div>
-      <div className={`transition-opacity duration-500 ${swap ? 'opacity-0' : 'opacity-100'}`}>
-        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.1em] text-muted">
-          <i className="animate-ping-soft h-1.5 w-1.5 rounded-full bg-accent" />
-          Tonight's collection
-        </div>
-        <div className="mt-0.5 truncate text-base font-semibold tracking-tight">{c.name}</div>
-        <div className="text-[13px] text-muted">{groups > 1 ? `${groups} groups · curated weekly` : 'Curated · updated weekly'}</div>
-      </div>
-    </Link>
-  );
-}
+/** Shown on the dial when the public collections cannot be read (RLS, offline). */
+const FALLBACK_STOPS = ['Crime Vault', 'Comedy Favorites', 'Action Essentials', 'Drama Must-Sees', 'Family & Animation', 'Fantasy Realm', 'Horror Vault', 'Mystery Vault', 'Sci-Fi Vault', 'Thriller Picks'];
 
 const strip = [
   { icon: <AppleIcon className="h-[18px] w-[18px]" />, label: 'Mac' },
@@ -106,52 +61,78 @@ export default function LandingPage() {
   }));
   const curatedArt = posters.length > 8 ? posters.slice(-8) : posters.slice(0, 8);
 
+  // Dial stops: the real collections (or a fallback list), each with a slice of artwork.
+  const stops: DialStop[] = useMemo(() => {
+    const names = collections.length ? collections.slice(0, 12).map((c) => ({ id: c.id, name: c.name })) : FALLBACK_STOPS.map((name) => ({ id: name, name }));
+    return names.map((c, i) => ({ ...c, posters: posters.length ? Array.from({ length: 5 }, (_, j) => posters[(i * 5 + j) % posters.length]) : [] }));
+  }, [collections, posters]);
+  const [dialIndex, setDialIndex] = useState(0);
+  // Fade the "Tuned to" panel out, swap its content, fade back in.
+  const [shownIndex, setShownIndex] = useState(0);
+  const [swap, setSwap] = useState(false);
+  useEffect(() => {
+    if (dialIndex === shownIndex) return;
+    setSwap(true);
+    const t = setTimeout(() => { setShownIndex(dialIndex); setSwap(false); }, 320);
+    return () => clearTimeout(t);
+  }, [dialIndex, shownIndex]);
+  const stop = stops[dialIndex];
+  const shown = stops[shownIndex];
+  const tone = DIAL_TONES[dialIndex % DIAL_TONES.length];
+
   return (
     <div className="min-h-screen bg-bg">
       <Navbar transparent />
 
-      {/* HERO: copy left, the real Mac app on the right */}
-      <section className="relative overflow-hidden pb-12 pt-[calc(var(--nav-h)+56px)]">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 md:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-14 lg:py-6">
-          <div className="intro">
-            <p className="text-xs font-semibold uppercase tracking-[.12em] text-accent">Curated streaming for the whole household</p>
-            <h1 className="mt-3.5 max-w-[12em] text-[clamp(32px,4.4vw,56px)] font-semibold leading-[1.04] tracking-[-0.035em]">
-              Your own streaming service, already set up.
+      {/* HERO: turn the dial, the page re-tints to the collection tuned in */}
+      <section className="dial-hero relative isolate overflow-hidden pb-14 pt-[calc(var(--nav-h)+48px)] lg:min-h-[max(100svh,760px)]" style={{ ['--tone' as string]: tone }}>
+        <div className="tone-wash" aria-hidden="true" />
+        {stop?.posters[0] && (
+          <img src={stop.posters[0]} alt="" aria-hidden="true" className="pointer-events-none absolute -right-[6%] -top-[10%] -z-10 h-[120%] w-[62%] object-cover opacity-25 blur-[70px] saturate-150 transition-opacity duration-700" />
+        )}
+        <div className="relative mx-auto max-w-[1240px] px-5 md:px-8">
+          <div className="intro relative z-[2] max-w-[600px]">
+            <p className="kicker">Curated streaming for the whole household</p>
+            <h1 className="mt-5 text-[clamp(44px,5.6vw,80px)] font-extrabold leading-[.95] tracking-[-.045em]">
+              Turn the dial.<br /><span className="tone-text">Something good</span><br />is on.
             </h1>
-            <p className="mt-[18px] max-w-[34em] text-[17px] leading-relaxed text-[#d0d0d6]">
-              Collections picked by people, real 4K playback, and a profile for everyone at home. Open Axis on Mac, iPhone or the web and press play.
+            <p className="mt-6 max-w-[32em] text-[18px] leading-relaxed text-[#d3d7df]">
+              Axis is streaming arranged by people, not a feed. Pick a mood, press play, and it opens in 4K on your Mac, iPhone, Windows PC or the web.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link to={session ? '/profiles' : '/signup'} className="group inline-flex h-[54px] items-center gap-2 rounded-full bg-text px-7 text-base font-semibold text-[#0a0a0c] transition-[transform,box-shadow] hover:-translate-y-px hover:bg-white hover:shadow-[0_10px_40px_-10px_rgba(255,255,255,.35)]">
-                {session ? 'Open Axis' : 'Start watching'}
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-              </Link>
-              <Link to="/catalog" className="inline-flex h-[54px] items-center rounded-full border border-border-strong bg-white/[.06] px-7 text-base font-semibold backdrop-blur transition-[transform,background] hover:-translate-y-px hover:bg-white/10">
-                Browse the catalog
-              </Link>
+
+            <div className="mt-8 max-w-[480px] border-t border-white/10 pt-5" aria-live="polite">
+              <div className="flex items-center gap-2 text-[13px] text-muted">
+                <i className="h-[7px] w-[7px] rounded-full bg-[var(--tone)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--tone)_22%,transparent)] transition-colors duration-700" />
+                Tuned to
+              </div>
+              <div className={`poster-swap mt-1.5 font-display text-[30px] font-bold leading-tight tracking-[-.02em] ${swap ? 'is-out' : ''}`}>{shown?.name}</div>
+              <div className="text-sm text-muted">Films and series · curated by the Axis team · updated weekly</div>
+              <div className="mt-4 flex gap-2" aria-hidden="true">
+                {(shown?.posters ?? []).slice(0, 5).map((src, j) => (
+                  <img key={`${shownIndex}-${j}`} src={src} alt="" style={{ transitionDelay: `${j * 50}ms` }}
+                    className={`poster-swap aspect-[2/3] w-[62px] rounded-md object-cover shadow-[0_10px_24px_-10px_#000,0_0_0_1px_rgba(255,255,255,.08)] ${swap ? 'is-out' : ''}`} />
+                ))}
+              </div>
             </div>
-            <div className="mt-6 flex flex-wrap gap-x-[22px] gap-y-2 text-sm font-medium text-muted">
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Glow strength={1} duration={2.6}>
+                <Link to={session ? '/profiles' : '/signup'} className="btn btn-tone btn-lg">
+                  <span>{session ? 'Open Axis' : 'Start watching'}</span>
+                  <span className="btn-arrow" aria-hidden="true">→</span>
+                </Link>
+              </Glow>
+              <Link to="/catalog" className="btn btn-glass btn-lg"><span>Browse the catalog</span></Link>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-muted">
               {heroMeta.map((m) => (
-                <span key={m} className="inline-flex items-center gap-2"><CheckIcon className="h-4 w-4 text-accent" />{m}</span>
+                <span key={m} className="inline-flex items-center gap-2"><CheckIcon className="h-4 w-4 tone-text" />{m}</span>
               ))}
             </div>
-            <TonightCard collections={collections} posters={posters} />
-          </div>
-
-          <div className="intro relative min-w-0 lg:-mr-[6%]">
-            <div className="pointer-events-none absolute -inset-x-[10%] -inset-y-[20%]" aria-hidden="true">
-              <img src="/screenshots/mac-home.webp" alt="" className="h-full w-full object-cover opacity-55 blur-[90px] saturate-[1.6]" />
-            </div>
-            <img
-              src="/screenshots/mac-home.webp"
-              alt="Axis for Mac: the Home screen with a featured title and a Continue Watching row"
-              width="1500"
-              height="904"
-              fetchPriority="high"
-              className="relative w-full rounded-[14px] shadow-window"
-            />
           </div>
         </div>
+        <CollectionDial stops={stops} index={dialIndex} onChange={setDialIndex} />
+        <p className="relative mx-auto mt-6 hidden max-w-[1240px] px-5 text-right text-[12.5px] text-faint md:px-8 lg:block">Drag, scroll or click a name on the dial</p>
       </section>
 
       {/* PLATFORM STRIP */}

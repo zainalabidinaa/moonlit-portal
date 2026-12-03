@@ -40,7 +40,7 @@ export function TvInstallGuide() {
   };
 
   return (
-    <div id="install-android-tv" className="scroll-mt-24 rounded-2xl border border-border bg-surface px-[22px] py-5 text-sm text-muted">
+    <div id="install-android-tv" className="scroll-mt-24 surface-raised rounded-2xl px-[22px] py-5 text-sm text-muted">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-semibold text-text" dir={t.rtl ? 'rtl' : 'ltr'}>{t.title}</p>
         <select

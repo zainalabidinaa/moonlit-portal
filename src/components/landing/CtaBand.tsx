@@ -34,12 +34,12 @@ export function CtaBand({ posters, signedIn }: CtaBandProps) {
               aria-hidden="true"
               style={{
                 background:
-                  'radial-gradient(60% 80% at 85% 60%, rgba(255,122,61,.22), transparent 60%), radial-gradient(40% 50% at 10% 0%, rgba(255,255,255,.05), transparent 70%)',
+                  'radial-gradient(60% 80% at 85% 60%, rgba(143,179,255,.22), transparent 60%), radial-gradient(40% 50% at 10% 0%, rgba(255,255,255,.05), transparent 70%)',
               }}
             />
 
             <div className="relative grid content-center gap-4 px-7 pb-4 pt-10 md:px-12 md:pt-14 lg:py-16">
-              <p className="text-xs font-semibold uppercase tracking-[.12em] text-accent">Ready when you are</p>
+              <p className="kicker">Ready when you are</p>
               <h2 className="max-w-[12em] text-[clamp(32px,4.4vw,52px)] font-semibold leading-[1.04]">
                 Tonight is already picked.
               </h2>
@@ -51,13 +51,13 @@ export function CtaBand({ posters, signedIn }: CtaBandProps) {
               <div className="mt-2 flex flex-wrap gap-3">
                 <Link
                   to={signedIn ? '/profiles' : '/signup'}
-                  className="inline-flex h-[54px] items-center gap-2 rounded-full bg-text px-7 text-base font-semibold text-[#0a0a0c] transition-[transform,box-shadow] hover:-translate-y-px hover:bg-white hover:shadow-[0_10px_40px_-10px_rgba(255,255,255,.35)]"
+                  className="btn btn-primary btn-lg"
                 >
                   {signedIn ? 'Open Axis' : 'Get Axis'} <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   to="/download"
-                  className="inline-flex h-[54px] items-center rounded-full border border-border-strong bg-white/[.06] px-7 text-base font-semibold backdrop-blur transition-[transform,background] hover:-translate-y-px hover:bg-white/10"
+                  className="btn btn-glass btn-lg"
                 >
                   Download for Mac
                 </Link>

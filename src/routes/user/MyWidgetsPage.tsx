@@ -129,7 +129,7 @@ function WidgetEditorDialog({ open, initial, defaultTab, collections, allowMoonl
     { id: 'browseHub', title: 'Browse hub', body: 'The Browse by Genre or Browse by Language tiles.' },
     { id: 'watchlist', title: 'Watchlist', body: 'Everything you saved for later.' },
   ];
-  const field = 'h-[46px] w-full rounded-[10px] border border-border-strong bg-bg2 px-3.5 text-[15px] text-text outline-none focus:border-accent';
+  const field = 'h-[46px] w-full rounded-xl border border-white/[.08] bg-white/[.025] px-3.5 text-[15px] text-text outline-none focus:border-accent';
 
   return (
     <Modal open={open} onClose={onClose} title={isEdit ? 'Edit widget' : 'Add a widget'} width="max-w-2xl">
@@ -218,7 +218,7 @@ function WidgetEditorDialog({ open, initial, defaultTab, collections, allowMoonl
                 return (
                   <button key={t.id} type="button" aria-pressed={on}
                     onClick={() => setTabs((cur) => (on ? cur.filter((x) => x !== t.id) : [...cur, t.id]))}
-                    className={`h-9 rounded-full border px-4 text-sm font-medium ${on ? 'border-transparent bg-text text-[#0a0a0c]' : 'border-border-strong text-muted'}`}>
+                    className={`h-9 rounded-full border px-4 text-sm font-medium transition-[color,background,transform] duration-200 active:scale-95 ${on ? 'border-transparent bg-white/[.1] text-text shadow-lift' : 'border-white/[.08] text-muted hover:text-text'}`}>
                     {t.label}
                   </button>
                 );
@@ -265,7 +265,7 @@ function WidgetCard({
   const hubTiles = w.dataSource.kind === 'browseHub' ? HUB_TILES[w.dataSource.hub] ?? HUB_TILES.genre : null;
 
   return (
-    <div className={`grid grid-rows-[auto_1fr_auto] overflow-hidden rounded-2xl border border-border bg-surface transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-border-strong ${w.isHidden ? 'opacity-55' : ''}`}>
+    <div className={`grid grid-rows-[auto_1fr_auto] overflow-hidden surface-raised rounded-2xl transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-border-strong ${w.isHidden ? 'opacity-55' : ''}`}>
       <div className="flex items-center gap-2.5 px-4 pt-3.5">
         <span className="w-5 font-mono text-[11px] text-faint">{String(index + 1).padStart(2, '0')}</span>
         <span className={`rounded-[5px] border px-1.5 py-0.5 font-mono text-[10.5px] tracking-[.06em] ${KIND_COLOR[kind] ?? 'border-border-strong text-muted'}`}>{KIND_LABEL[kind] ?? kind}</span>
@@ -298,8 +298,8 @@ function WidgetCard({
           {w.isHidden ? 'Hidden' : 'Showing'}
         </button>
         <span className="flex gap-1.5">
-          {editable && <button type="button" onClick={onEdit} className="h-7 rounded-full border border-border-strong px-2.5 text-xs font-medium text-muted hover:text-text">Edit</button>}
-          <button type="button" onClick={onRemove} className="h-7 rounded-full border border-border-strong px-2.5 text-xs font-medium text-muted hover:border-red-400/50 hover:text-red-400">Remove</button>
+          {editable && <button type="button" onClick={onEdit} className="btn btn-glass btn-xs">Edit</button>}
+          <button type="button" onClick={onRemove} className="btn btn-danger-soft btn-xs">Remove</button>
         </span>
       </div>
     </div>
@@ -404,10 +404,10 @@ export default function MyWidgetsPage() {
             <h1 className="text-[34px] font-semibold tracking-tight">My widgets</h1>
             <p className="mt-1.5 text-[15px] text-muted">Your own rows on Home, built from Axis’s collections and your own filters.</p>
           </div>
-          <div className="grid gap-3.5 rounded-2xl border border-accent/35 bg-[linear-gradient(135deg,rgba(255,122,61,.12),transparent_60%)] bg-surface p-[22px]">
+          <div className="grid gap-3.5 rounded-2xl border border-accent/35 bg-[linear-gradient(135deg,rgba(143,179,255,.12),transparent_60%)] bg-surface p-[22px]">
             <b className="text-base font-semibold">{role === 'friends_family' ? 'Friends & Family accounts use the shared Axis Home.' : 'My widgets comes with Spotlight and Studio.'}</b>
             <p className="text-sm text-muted">Subscribe to build your own Home rows that sync to every device.</p>
-            <Link to="/pricing" className="inline-flex h-[38px] w-fit items-center rounded-full bg-text px-4 text-sm font-semibold text-[#0a0a0c] hover:bg-white">See plans</Link>
+            <Link to="/pricing" className="btn btn-primary btn-sm w-fit">See plans</Link>
           </div>
         </div>
       </AppShell>
@@ -418,7 +418,7 @@ export default function MyWidgetsPage() {
     <AppShell>
       <div className="mb-2 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[.12em] text-accent">Your Home</p>
+          <p className="kicker">Your Home</p>
           <h1 className="mt-2 text-[34px] font-semibold leading-tight tracking-tight">My widgets</h1>
           <p className="mt-2 max-w-[46em] text-[15px] text-muted">
             Your own rows on Axis’s Home, Movies and Series tabs. They belong to this profile only and sync to Mac, iPhone and the web. Axis’s shared layout is never changed.
@@ -449,7 +449,7 @@ export default function MyWidgetsPage() {
       {loadError && <p className="text-sm text-red-400">Couldn’t load your widgets: {loadError}</p>}
 
       {!loading && !loadError && isNew && (
-        <div className="mb-6 grid gap-4 rounded-2xl border border-border bg-surface p-6 md:grid-cols-[1fr_auto] md:items-center">
+        <div className="mb-6 grid gap-4 surface-raised rounded-2xl p-6 md:grid-cols-[1fr_auto] md:items-center">
           <div>
             <b className="text-base font-semibold">This profile uses Axis’s shared Home{preset ? ` (${preset.presetName})` : ''}.</b>
             <p className="mt-1 text-sm text-muted">

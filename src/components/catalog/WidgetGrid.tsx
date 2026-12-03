@@ -248,7 +248,7 @@ function CardShell({
       onDragStart={onDragStart}
       onDragOver={(e) => e.preventDefault()}
       onDrop={onDrop}
-      className="group grid grid-rows-[auto_1fr_auto] overflow-hidden rounded-2xl border border-border bg-surface transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-border-strong"
+      className="group grid grid-rows-[auto_1fr_auto] overflow-hidden surface-raised rounded-2xl transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-border-strong"
     >
       <div className="flex items-center gap-2.5 px-4 pt-3.5">
         <span className="w-5 font-mono text-[11px] text-faint">{String(index + 1).padStart(2, '0')}</span>

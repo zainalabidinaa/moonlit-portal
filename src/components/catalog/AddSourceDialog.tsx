@@ -13,6 +13,7 @@ import {
   type BuildResult,
   type NativeSourceRow,
 } from '../../lib/addSource';
+import { Loader } from '../ui/Loader';
 
 type Tab = 'filter' | 'moonlit' | 'collection' | 'list';
 
@@ -124,7 +125,7 @@ export function AddSourceDialog({ open, folderName, onClose, onAdd }: Props) {
           <div className="flex flex-col gap-2">
             <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search Axis lists" />
             <div className="max-h-64 overflow-y-auto rounded-xl border border-border">
-              {definitions === null && <p className="p-4 text-sm text-muted">Loading…</p>}
+              {definitions === null && <Loader className="p-4 text-sm text-muted" />}
               {shown.map((d) => (
                 <button
                   key={d.id}

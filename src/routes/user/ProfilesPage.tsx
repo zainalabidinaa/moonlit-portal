@@ -105,10 +105,10 @@ export default function ProfilesPage() {
         )}
 
         {role === 'spotlight' && isOwner && limit !== null && profiles.length >= limit - 1 && (
-          <div className="grid gap-3.5 rounded-2xl border border-accent/35 bg-[linear-gradient(135deg,rgba(255,122,61,.12),transparent_60%)] bg-surface p-[22px]">
+          <div className="grid gap-3.5 rounded-2xl border border-accent/35 bg-[linear-gradient(135deg,rgba(143,179,255,.12),transparent_60%)] bg-surface p-[22px]">
             <b className="text-base font-semibold">Need more than four profiles?</b>
             <p className="text-sm text-muted">Studio removes the profile limit and adds four simultaneous streams plus your own sources.</p>
-            <Link to="/pricing" className="inline-flex h-[38px] w-fit items-center rounded-full border border-border-strong bg-white/[.06] px-4 text-sm font-semibold hover:bg-white/10">Compare plans</Link>
+            <Link to="/pricing" className="btn btn-glass btn-sm w-fit">Compare plans</Link>
           </div>
         )}
         <AccountActivity />

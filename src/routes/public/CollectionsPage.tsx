@@ -37,7 +37,7 @@ function CollectionCard({ col }: { col: CollectionWithFolders }) {
   const sources = col.folders.reduce((s, f) => s + f.sourceCount, 0);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+    <div className="overflow-hidden surface-raised rounded-2xl">
       <button type="button" onClick={() => setOpen((v) => !v)} className="group relative block aspect-[16/10] w-full overflow-hidden text-left">
         {cover ? (
           <img src={cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" />
@@ -152,7 +152,7 @@ export default function CollectionsPage() {
 
       <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-[calc(var(--nav-h)+72px)] md:px-8 md:pt-[calc(var(--nav-h)+110px)]">
         <div className="mb-10 grid max-w-[720px] gap-4">
-          <p className="text-xs font-semibold uppercase tracking-[.12em] text-accent">The catalog</p>
+          <p className="kicker">The catalog</p>
           <h1 className="text-[clamp(40px,6vw,72px)] font-semibold leading-[1.05]">Every collection on Axis.</h1>
           <p className="max-w-[36em] text-lg text-muted">
             {loading ? 'Loading collections…' : `${collections.length} collections and ${totalGroups} groups, put together by curators with their own artwork. Open one in the app and start at the top.`}
@@ -167,7 +167,7 @@ export default function CollectionsPage() {
                 type="button"
                 aria-pressed={filter === c.id}
                 onClick={() => setFilter(c.id)}
-                className={`h-9 rounded-full border px-3.5 text-sm font-medium transition-colors ${filter === c.id ? 'border-transparent bg-text text-[#0a0a0c]' : 'border-border-strong text-muted hover:text-text'}`}
+                className={`h-9 rounded-full border px-3.5 text-sm font-medium transition-[color,background,transform] duration-200 active:scale-95 ${filter === c.id ? 'border-transparent bg-white/[.1] text-text shadow-lift' : 'border-white/[.08] text-muted hover:text-text'}`}
               >
                 {c.label}
               </button>

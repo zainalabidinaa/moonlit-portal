@@ -4,6 +4,7 @@ import { Button } from '../ui/Button';
 import { AppleIcon, GlobeIcon, PhoneIcon, WindowsIcon } from '../landing/PlatformIcons';
 import { currentSessionId, describeDevice, describeSession, loadMySessions, maskIp, signOutOtherDevices, type DevicePlatform, type MySession } from '../../lib/mySessions';
 import { formatRelativeTime } from '../../lib/userActivity';
+import { Loader } from '../ui/Loader';
 
 const FIVE_MIN = 5 * 60_000;
 
@@ -86,7 +87,7 @@ export function AccountActivity() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
-      <section className="rounded-2xl border border-border bg-surface p-6" aria-labelledby="devices-h">
+      <section className="surface-raised rounded-2xl p-6" aria-labelledby="devices-h">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="devices-h" className="text-lg font-semibold">Connected devices</h2>
           {available && !loading && <span className="text-xs text-faint">{devices.length} signed in</span>}
@@ -150,12 +151,12 @@ export function AccountActivity() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface p-6" aria-labelledby="signins-h">
+      <section className="surface-raised rounded-2xl p-6" aria-labelledby="signins-h">
         <h2 id="signins-h" className="text-lg font-semibold">Sign-in activity</h2>
         <p className="mt-1 text-sm text-muted">Recent sign-ins to this account. Don’t recognise one? Sign out other devices and change your password in Billing.</p>
         {available ? (
           <ol className="relative mt-4 grid gap-4 border-l border-border pl-5">
-            {loading && <li className="text-sm text-faint">Loading…</li>}
+            {loading && <li><Loader className="text-sm text-faint" /></li>}
             {!loading && visibleSignIns.map((s) => {
               const info = describeSession(s);
               return (

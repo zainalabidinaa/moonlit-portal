@@ -205,7 +205,7 @@ export default function BillingPage() {
         </Card>
 
         {role === 'spotlight' && (
-          <div className="grid gap-3.5 rounded-2xl border border-accent/35 bg-[linear-gradient(135deg,rgba(255,122,61,.12),transparent_60%)] bg-surface p-[22px]">
+          <div className="grid gap-3.5 rounded-2xl border border-accent/35 bg-[linear-gradient(135deg,rgba(143,179,255,.12),transparent_60%)] bg-surface p-[22px]">
             <b className="text-base font-semibold">Upgrade to Studio · {PLAN_BY_ID.studio.price} a month</b>
             <p className="text-sm text-muted">Four streams at once, unlimited profiles, your own sources and catalog, priority stream warm-up and early features.</p>
             <Button onClick={openCustomerPortal} loading={loading} size="sm" className="w-fit">Upgrade</Button>
@@ -213,10 +213,10 @@ export default function BillingPage() {
         )}
 
         {role === 'friends_family' && (
-          <div className="grid gap-3.5 rounded-2xl border border-accent/35 bg-[linear-gradient(135deg,rgba(255,122,61,.12),transparent_60%)] bg-surface p-[22px]">
+          <div className="grid gap-3.5 rounded-2xl border border-accent/35 bg-[linear-gradient(135deg,rgba(143,179,255,.12),transparent_60%)] bg-surface p-[22px]">
             <b className="text-base font-semibold">Want your own household?</b>
             <p className="text-sm text-muted">Subscribe to Spotlight for your own profiles and library, from {PLAN_BY_ID.spotlight.price} a month.</p>
-            <Link to="/pricing" className="inline-flex h-[38px] w-fit items-center rounded-full bg-text px-4 text-sm font-semibold text-[#0a0a0c] hover:bg-white">See plans</Link>
+            <Link to="/pricing" className="btn btn-primary btn-sm w-fit">See plans</Link>
           </div>
         )}
 

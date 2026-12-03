@@ -203,7 +203,7 @@ function RailForm({
         className="rounded-lg border border-border bg-bg2 px-2.5 py-1.5 font-mono text-[11.5px] text-text outline-none focus:border-accent"
       />
       <div className="flex justify-end gap-2">
-        <button onClick={onCancel} className="rounded-lg border border-border-strong px-3 py-1.5 text-[12px] text-muted hover:text-text">Cancel</button>
+        <button onClick={onCancel} className="btn btn-glass btn-xs">Cancel</button>
         <button
           onClick={() => onSave({ ...initial, title: title.trim(), kind, filter_type: filterType, filter_value: filterValue.trim(), params: parseParams(paramsText) })}
           className="rounded-lg bg-accent px-3.5 py-1.5 text-[12px] font-semibold text-[#160a04] hover:bg-accent-2"

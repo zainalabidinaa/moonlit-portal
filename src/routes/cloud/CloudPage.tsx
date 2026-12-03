@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { cloudDate, cloudState, type CloudAccount, type CloudState } from '../../lib/cloudAccess';
 import { completeEmailLink } from '../../lib/emailLink';
 import { Logo } from '../../components/layout/Navbar';
+import { Loader } from '../../components/ui/Loader';
 
 const CONNECT_ERRORS: Record<string, string> = {
   not_spotlight: 'Axis Cloud is included with an active Spotlight plan.',
@@ -29,8 +30,8 @@ function Card({ children }: { children: React.ReactNode }) {
   return <div className="rounded-[20px] border border-border bg-surface p-6 sm:p-7">{children}</div>;
 }
 
-const primaryBtn = 'inline-flex h-11 items-center justify-center rounded-full bg-accent px-6 text-sm font-semibold text-[#1a0b00] transition-opacity hover:opacity-90 disabled:opacity-50';
-const secondaryBtn = 'inline-flex h-11 items-center justify-center rounded-full bg-white/10 px-6 text-sm font-semibold text-text transition-colors hover:bg-white/15 disabled:opacity-50';
+const primaryBtn = 'btn btn-primary';
+const secondaryBtn = 'btn btn-glass';
 
 function SignIn() {
   const [email, setEmail] = useState('');
@@ -61,7 +62,7 @@ function SignIn() {
     else setLinkSent(true);
   }
 
-  const input = 'h-11 w-full rounded-xl border border-border bg-bg px-4 text-sm text-text outline-none focus:border-accent';
+  const input = 'h-11 w-full rounded-xl border border-white/[.08] bg-white/[.025] px-4 text-sm text-text outline-none focus:border-accent';
   return (
     <Card>
       <StatusLine tone="muted">Sign in to connect</StatusLine>
@@ -235,7 +236,7 @@ export default function CloudPage() {
 
       <main className="mx-auto max-w-[640px] px-4 sm:px-9">
         {loading || (signedIn && state === null) ? (
-          <Card><p className="text-sm text-muted">Loading…</p></Card>
+          <Card><Loader className="text-sm text-muted" /></Card>
         ) : !signedIn ? (
           <>
             {linkExpired && (
@@ -260,7 +261,7 @@ export default function CloudPage() {
           ['⟲', 'Picks up where you left off', 'Progress syncs across iPhone, iPad, Mac and Apple TV.'],
           ['▦', 'Works in other apps', 'Also opens in Jellyfin-compatible apps like Infuse and Swiftfin.'],
         ].map(([icon, title, body]) => (
-          <div key={title} className="rounded-2xl border border-border bg-surface p-5">
+          <div key={title} className="surface-raised rounded-2xl p-5">
             <div className="mb-2.5 grid h-8 w-8 place-items-center rounded-[9px] bg-accent/15 text-accent">{icon}</div>
             <b className="block text-[14.5px]">{title}</b>
             <span className="text-[13px] text-muted">{body}</span>

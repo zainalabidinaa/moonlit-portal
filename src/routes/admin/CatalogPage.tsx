@@ -590,7 +590,7 @@ export default function CatalogPage() {
             Edit collections, folders, sources and <span className="text-accent">every artwork slot</span> — with live previews.
           </p>
         </div>
-        <div className="flex gap-2.5">
+        <div className="flex flex-wrap gap-2.5">
           <Button variant="ghost" size="sm" onClick={() => { setLoading(true); loadCollections(); }}>↺ Refresh</Button>
           <Button variant="ghost" size="sm" onClick={() => setTab('json')}>⤵ Import pack JSON</Button>
           <Button size="sm" onClick={addCollection}>+ New collection</Button>
@@ -599,7 +599,7 @@ export default function CatalogPage() {
 
       <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
         {/* sidebar */}
-        <aside className="h-fit rounded-2xl border border-border bg-surface p-3.5 lg:sticky lg:top-20">
+        <aside className="h-fit surface-raised rounded-2xl p-3.5 lg:sticky lg:top-20">
           {loadError && (
             <div className="mb-2 rounded-xl border border-red-400/30 bg-red-400/10 px-3 py-2 font-mono text-[11px] text-red-400">
               {loadError}
@@ -631,7 +631,7 @@ export default function CatalogPage() {
         </aside>
 
         {/* main */}
-        <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+        <div className="overflow-hidden surface-raised rounded-2xl">
           <div className="flex gap-0.5 border-b border-border px-4 pt-3.5">
             {TABS.map((t) => (
               <button

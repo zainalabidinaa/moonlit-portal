@@ -63,14 +63,14 @@ function countLabel(kind: Section['count'], n: number | undefined) {
 function AdminSidebar({ counts }: { counts: { invites?: number; support?: number } }) {
   const link = ({ isActive }: { isActive: boolean }) =>
     `flex items-center justify-between gap-2.5 whitespace-nowrap rounded-[10px] px-3 py-2 text-sm font-medium transition-colors ${
-      isActive ? 'bg-surface-2 text-text' : 'text-muted hover:bg-surface-2/60 hover:text-text'
+      isActive ? 'bg-white/[.07] text-text shadow-lift' : 'text-muted hover:bg-white/[.04] hover:text-text'
     }`;
 
   return (
     <nav aria-label="Admin sections" className="flex gap-1 overflow-x-auto [scrollbar-width:none] lg:sticky lg:top-[calc(var(--nav-h)+24px)] lg:flex-col lg:overflow-visible">
       {groups.map((g) => (
         <div key={g.title} className="contents lg:mt-5 lg:block lg:first:mt-0">
-          <span className="hidden px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[.1em] text-faint lg:block">
+          <span className="hidden px-3 pb-2 font-mono text-[10.5px] font-medium uppercase tracking-[.16em] text-faint lg:block">
             {g.title}
           </span>
           {g.sections.map((s) => {
@@ -97,7 +97,8 @@ export function AppShell({ children, wide = true }: { children: React.ReactNode;
   const counts = useAdminCounts(isAdminArea);
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg">
+    <div className="relative isolate flex min-h-screen flex-col overflow-x-clip bg-bg">
+      {isAdminArea && <div className="aurora-haze -z-10 !h-[520px] opacity-60" aria-hidden="true" />}
       <Navbar wide={isAdminArea} />
       <div className="h-[var(--nav-h)]" aria-hidden="true" />
       {isAdminArea ? (

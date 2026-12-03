@@ -166,12 +166,12 @@ export default function MediaServersPage() {
         {notice && <div role="status" className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-100">{notice}</div>}
 
         <section className="grid gap-3" aria-label="Registered connections">
-          {loading ? <div className="rounded-2xl border border-border bg-surface p-6 text-sm text-muted">Loading your connections…</div> : null}
+          {loading ? <div className="surface-raised rounded-2xl p-6 text-sm text-muted">Loading your connections…</div> : null}
           {!loading && servers.length === 0 && <div className="rounded-2xl border border-dashed border-border-strong p-6 text-sm text-muted">No connections are registered for this account yet.</div>}
           {servers.map((server) => {
             const granted = server.media_server_profile_grants?.map((grant) => profileName(grant.profile_id)) ?? [];
             return (
-              <article key={server.id} className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl border border-border bg-surface p-4 sm:p-5">
+              <article key={server.id} className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-4 surface-raised rounded-2xl p-4 sm:p-5">
                 <div className={`grid h-12 w-12 place-items-center rounded-[14px] text-lg font-bold ${server.provider === 'plex' ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-200'}`} aria-hidden="true">
                   {server.is_managed ? 'A' : server.provider === 'plex' ? 'P' : 'J'}
                 </div>
@@ -190,7 +190,7 @@ export default function MediaServersPage() {
         </section>
 
         {isOwner && (
-          <section className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+          <section className="surface-raised rounded-2xl p-5 sm:p-6">
             <h2 className="text-lg font-semibold">Add a connection</h2>
             <p className="mt-1 text-sm text-muted">Add Jellyfin or Plex and choose the profiles that can use this connection.</p>
             <div className="mt-5 flex gap-2" role="group" aria-label="Connection provider">
@@ -201,17 +201,17 @@ export default function MediaServersPage() {
             </div>
             {provider === 'jellyfin' ? <form onSubmit={save} className="mt-5 grid gap-4 sm:grid-cols-2">
               <label className="grid gap-1.5 text-xs font-medium text-muted">Server name
-                <input required maxLength={80} value={displayName} onChange={(event) => setDisplayName(event.target.value)} placeholder="Home library" className="h-11 rounded-lg border border-border-strong bg-bg px-3 text-sm text-text outline-none focus:border-accent" />
+                <input required maxLength={80} value={displayName} onChange={(event) => setDisplayName(event.target.value)} placeholder="Home library" className="h-11 rounded-xl border border-white/[.08] bg-white/[.025] px-3 text-sm text-text outline-none focus:border-accent" />
               </label>
               <label className="grid gap-1.5 text-xs font-medium text-muted">Server address
-                <input required type="url" value={endpoint} onChange={(event) => setEndpoint(event.target.value)} placeholder="https://media.example.net" className="h-11 rounded-lg border border-border-strong bg-bg px-3 text-sm text-text outline-none focus:border-accent" />
+                <input required type="url" value={endpoint} onChange={(event) => setEndpoint(event.target.value)} placeholder="https://media.example.net" className="h-11 rounded-xl border border-white/[.08] bg-white/[.025] px-3 text-sm text-text outline-none focus:border-accent" />
               </label>
               <>
                 <label className="grid gap-1.5 text-xs font-medium text-muted">Jellyfin username
-                  <input required autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} className="h-11 rounded-lg border border-border-strong bg-bg px-3 text-sm text-text outline-none focus:border-accent" />
+                  <input required autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} className="h-11 rounded-xl border border-white/[.08] bg-white/[.025] px-3 text-sm text-text outline-none focus:border-accent" />
                 </label>
                 <label className="grid gap-1.5 text-xs font-medium text-muted">Jellyfin password
-                  <input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="h-11 rounded-lg border border-border-strong bg-bg px-3 text-sm text-text outline-none focus:border-accent" />
+                  <input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="h-11 rounded-xl border border-white/[.08] bg-white/[.025] px-3 text-sm text-text outline-none focus:border-accent" />
                 </label>
               </>
               <fieldset className="sm:col-span-2">
@@ -225,7 +225,7 @@ export default function MediaServersPage() {
               </fieldset>
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 sm:col-span-2">
                 <p className="max-w-md text-xs text-muted">Sign-in details sync to your account and are never displayed after saving.</p>
-                <button type="submit" disabled={busy || profileIds.length === 0} className="rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-[#092016] disabled:cursor-not-allowed disabled:opacity-50">{busy ? 'Saving…' : 'Save connection'}</button>
+                <button type="submit" disabled={busy || profileIds.length === 0} className="btn btn-accent btn-sm">{busy ? 'Saving…' : 'Save connection'}</button>
               </div>
             </form> : <div className="mt-5 grid gap-4">
               {!plexPinId && <button type="button" disabled={busy} onClick={() => void startPlexLink()} className="h-11 w-fit rounded-lg border border-amber-300/40 bg-amber-300/10 px-4 text-sm font-semibold text-amber-200 disabled:opacity-50">Link your Plex account</button>}
@@ -233,12 +233,12 @@ export default function MediaServersPage() {
               {plexPinId && !plexLinked && <p role="status" className="text-sm text-muted">Waiting for Plex authorization… Keep this page open.</p>}
               {plexResources.length > 0 && <>
                 <label className="grid gap-1.5 text-xs font-medium text-muted">Plex server
-                  <select value={plexMachineId} onChange={(event) => { const id = event.target.value; setPlexMachineId(id); setPlexDisplayName(plexResources.find((resource) => resource.machine_identifier === id)?.name ?? 'Plex server'); }} className="h-11 rounded-lg border border-border-strong bg-bg px-3 text-sm text-text">
+                  <select value={plexMachineId} onChange={(event) => { const id = event.target.value; setPlexMachineId(id); setPlexDisplayName(plexResources.find((resource) => resource.machine_identifier === id)?.name ?? 'Plex server'); }} className="h-11 rounded-xl border border-white/[.08] bg-white/[.025] px-3 text-sm text-text">
                     {plexResources.map((resource) => <option key={resource.machine_identifier} value={resource.machine_identifier}>{resource.name}</option>)}
                   </select>
                 </label>
                 <label className="grid gap-1.5 text-xs font-medium text-muted">Server name
-                  <input required maxLength={80} value={plexDisplayName} onChange={(event) => setPlexDisplayName(event.target.value)} className="h-11 rounded-lg border border-border-strong bg-bg px-3 text-sm text-text outline-none focus:border-accent" />
+                  <input required maxLength={80} value={plexDisplayName} onChange={(event) => setPlexDisplayName(event.target.value)} className="h-11 rounded-xl border border-white/[.08] bg-white/[.025] px-3 text-sm text-text outline-none focus:border-accent" />
                 </label>
                 <fieldset>
                   <legend className="text-xs font-medium text-muted">Allow profiles</legend>
@@ -249,7 +249,7 @@ export default function MediaServersPage() {
                 </fieldset>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                   <p className="max-w-md text-xs text-muted">The Plex token syncs to your account for signed-in devices. This page never displays it.</p>
-                  <button type="button" disabled={busy || !profileIds.length} onClick={() => void completePlexSetup()} className="rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-[#092016] disabled:opacity-50">{busy ? 'Saving…' : 'Save connection'}</button>
+                  <button type="button" disabled={busy || !profileIds.length} onClick={() => void completePlexSetup()} className="btn btn-accent btn-sm">{busy ? 'Saving…' : 'Save connection'}</button>
                 </div>
               </>}
             </div>}

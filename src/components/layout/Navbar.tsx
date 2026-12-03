@@ -23,8 +23,8 @@ export function Logo({ className = 'h-7 w-7' }: { className?: string }) {
 }
 
 function navClass({ isActive }: { isActive: boolean }) {
-  return `whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-medium transition-colors ${
-    isActive ? 'bg-white/[.08] text-text' : 'text-muted hover:text-text'
+  return `whitespace-nowrap rounded-full px-3.5 py-[7px] text-[14px] font-medium transition-[color,background,box-shadow] duration-200 ${
+    isActive ? 'bg-white/[.09] text-text shadow-lift' : 'text-muted hover:text-text'
   }`;
 }
 
@@ -116,7 +116,7 @@ export function Navbar({ transparent = false, wide = false }: NavbarProps) {
       {session && isAdmin && <NavLink to="/admin/home-presets" className={navClass}>Widgets</NavLink>}
       <NavLink to="/support" className={navClass}>Support</NavLink>
       {session && isAdmin && (
-        <NavLink to="/admin/users" className={({ isActive }) => `${navClass({ isActive })} !text-accent`}>Admin</NavLink>
+        <NavLink to="/admin/users" className={({ isActive }) => `${navClass({ isActive })} inline-flex items-center gap-1.5`}><i className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#8fb3ff]" />Admin</NavLink>
       )}
     </>
   );
@@ -134,7 +134,7 @@ export function Navbar({ transparent = false, wide = false }: NavbarProps) {
             Axis
           </Link>
 
-          <nav className="mx-auto hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+          <nav className="mx-auto hidden items-center gap-0.5 rounded-full bg-white/[.025] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,.04),0_0_0_1px_rgba(255,255,255,.07)] backdrop-blur-xl lg:flex" aria-label="Primary">
             {links(false)}
           </nav>
 
@@ -152,7 +152,7 @@ export function Navbar({ transparent = false, wide = false }: NavbarProps) {
                     className="flex min-h-[44px] items-center gap-2 border-0 bg-transparent p-0 text-left text-text transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                   >
                     <ProfileAvatar profile={activeProfile} className="h-[40px] w-[40px] text-sm max-[420px]:h-[36px] max-[420px]:w-[36px]" />
-                    <span className="min-w-0 leading-tight">
+                    <span className="min-w-0 leading-tight max-[420px]:hidden">
                       <strong className="max-w-[88px] truncate text-[14px] font-semibold">{activeProfile?.name ?? 'Profiles'}</strong>
                     </span>
                     <svg className={`h-3 w-3 shrink-0 text-[#c7c4c8] transition-transform ${accountOpen ? 'rotate-180' : ''}`} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -205,29 +205,37 @@ export function Navbar({ transparent = false, wide = false }: NavbarProps) {
             )}
             <button
               type="button"
-              aria-label="Menu"
               aria-expanded={open}
+              aria-controls="mobile-nav"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-full border border-border-strong bg-white/[.06] lg:hidden"
+              className={`menu-pill lg:hidden ${open ? 'is-open' : ''}`}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-              </svg>
+              <span className="menu-pill-dots" aria-hidden="true"><i /><i /></span>
+              <span className="menu-pill-label">
+                <span>Menu</span>
+                <span>Close</span>
+              </span>
             </button>
           </div>
         </div>
       </header>
 
       {open && (
-        <nav
-          className="fixed inset-x-0 top-[var(--nav-h)] z-40 flex flex-col border-b border-border bg-bg/95 px-5 pb-5 pt-3 backdrop-blur-xl lg:hidden"
-          aria-label="Mobile"
-        >
-          <div className="flex flex-col [&>a]:border-b [&>a]:border-border [&>a]:py-3 [&>a]:text-lg [&>a]:rounded-none [&>a]:px-2 [&>a:last-child]:border-0">
-            {links(true)}
-            {!session && <NavLink to="/login" className={navClass}>Sign in</NavLink>}
-          </div>
-        </nav>
+        <>
+          <button type="button" aria-label="Close menu" tabIndex={-1} onClick={() => setOpen(false)} className="mobile-sheet-scrim lg:hidden" />
+          <nav id="mobile-nav" className="mobile-sheet lg:hidden" aria-label="Mobile">
+            <p className="mb-1 px-3 font-mono text-[10.5px] uppercase tracking-[.16em] text-faint">Navigate</p>
+            <div className="flex flex-col gap-0.5 [&>a]:rounded-xl [&>a]:px-3 [&>a]:py-3 [&>a]:text-[17px]">
+              {links(true)}
+            </div>
+            {!session && (
+              <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/[.07] pt-4">
+                <button type="button" className="btn btn-glass" onClick={() => { setOpen(false); navigate('/login'); }}>Sign in</button>
+                <button type="button" className="btn btn-primary" onClick={() => { setOpen(false); navigate('/signup'); }}>Get Axis</button>
+              </div>
+            )}
+          </nav>
+        </>
       )}
     </>
   );

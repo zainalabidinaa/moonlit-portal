@@ -1,0 +1,153 @@
+<title>Axis Redesign Gallery</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a page index on the left, the chosen page shown on a desktop canvas and a phone side by side */
+:root{
+  --bg:#f3f4f7; --panel:#ffffff; --line:#dfe2e8; --text:#11131a; --muted:#5b6170; --accent:#2f5fd0; --accent-soft:#e6edff; --shot:#07080a;
+  --display:"Bricolage Grotesque",Geist,system-ui,sans-serif; --body:Geist,system-ui,-apple-system,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#07080a; --panel:#101217; --line:#1f232b; --text:#eef0f4; --muted:#959ba7; --accent:#8fb3ff; --accent-soft:#121a2c; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#07080a; --panel:#101217; --line:#1f232b; --text:#eef0f4; --muted:#959ba7; --accent:#8fb3ff; --accent-soft:#121a2c; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:15px/1.5 var(--body);margin:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1560px;margin:0 auto}
+header.top{padding-block:28px 18px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+h1{font:800 clamp(28px,4vw,44px)/1.02 var(--display);letter-spacing:-.035em;margin:12px 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:62ch}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{font:600 13px var(--body);color:var(--muted);background:none;border:0;border-radius:999px;padding:8px 15px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.new{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;padding-block:22px}
+.new figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.new .ph{background:var(--shot);aspect-ratio:4/3;overflow:hidden}
+.new img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.new figcaption{padding:12px 14px 14px;display:grid;gap:3px}
+.new b{font:600 14px var(--body)}
+.new span{color:var(--muted);font-size:13px}
+
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;padding-block:8px 60px;align-items:start}
+nav.idx{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:18px}
+nav.idx h2{font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 10px}
+nav.idx ul{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+nav.idx a{display:flex;justify-content:space-between;gap:8px;color:var(--text);text-decoration:none;padding:7px 10px;border-radius:10px;font-size:14px}
+nav.idx a small{color:var(--muted);font:11px var(--mono)}
+nav.idx a:hover{background:var(--panel)}
+nav.idx a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.idx .admin h2{color:var(--accent)}
+.pick{display:none}
+.pick select{width:100%;font:600 15px var(--body);padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+
+.view{min-width:0;display:grid;gap:16px}
+.vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.vhead h2{font:700 26px/1.1 var(--display);letter-spacing:-.025em;margin:0}
+.vhead code{font:12.5px var(--mono);color:var(--muted)}
+.nav2{display:flex;gap:8px}
+.nav2 button{font:600 13px var(--body);border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
+.frames{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.frames.only-desktop{grid-template-columns:minmax(0,1fr)}
+.frames.only-phone{grid-template-columns:minmax(0,340px);justify-content:center}
+.frame{min-width:0;display:grid;gap:8px}
+.frame .lbl{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.desk .scr{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:78vh;background:var(--shot)}
+.desk .bar{height:26px;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}
+.desk .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.phone .scr{border-radius:38px;padding:9px;background:#000;box-shadow:0 0 0 1px var(--line)}
+.phone .in{border-radius:30px;overflow:auto;max-height:78vh;background:var(--shot)}
+.scr img{display:block;width:100%;height:auto}
+.empty{color:var(--muted);padding:30px;text-align:center}
+footer{color:var(--muted);font-size:13px;padding-block:0 40px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.idx{display:none}
+  .pick{display:block}
+  .frames{grid-template-columns:minmax(0,1fr)}
+  .frames .phone{max-width:340px;justify-self:center;width:100%}
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <span class="kicker">Not deployed · sample data</span>
+      <h1>Every Axis page, redesigned</h1>
+      <p class="sub">All 23 screens on desktop (1440 wide) and phone (390 wide), admin included. Scroll inside each frame to see the full page.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Show">
+      <button data-m="both" aria-pressed="true">Both</button>
+      <button data-m="desktop" aria-pressed="false">Desktop</button>
+      <button data-m="phone" aria-pressed="false">Phone</button>
+    </div>
+  </header>
+
+  <section class="new" aria-label="What is new in this round">
+    <figure><div class="ph"><img src="img/d-phone-menu-open.jpg" alt="Phone menu opened as a glass sheet with a Close pill"></div><figcaption><b>New phone menu</b><span>A “Menu” pill replaces the three lines. It turns into “Close” and opens a glass sheet.</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/d-desk-loading.jpg" alt="Admin invites page loading with an animated orb"></div><figcaption><b>Loading orb</b><span>The thinking-orbs spinner from libraries.dev, on every loading state and inside buttons.</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/d-desk-users-search.jpg" alt="Admin users search with a glowing line"></div><figcaption><b>Glow on what matters</b><span>The border-beam light on Start watching, the Spotlight plan, Sign in and admin search while typing.</span></figcaption></figure>
+  </section>
+
+  <div class="layout">
+    <nav class="idx" id="idx" aria-label="Pages"></nav>
+    <main class="view">
+      <div class="pick"><label for="pagePick" class="kicker" style="margin-bottom:8px">Page</label><select id="pagePick"></select></div>
+      <div class="vhead">
+        <div><h2 id="vTitle"></h2><code id="vRoute"></code></div>
+        <div class="nav2"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div>
+      </div>
+      <div class="frames" id="frames">
+        <div class="frame desk" id="deskF"><span class="lbl">Desktop · 1440</span><div class="scr"><div class="bar"><i></i><i></i><i></i></div><img id="deskImg" alt=""></div></div>
+        <div class="frame phone" id="phoneF"><span class="lbl">Phone · 390</span><div class="scr"><div class="in"><img id="phoneImg" alt=""></div></div></div>
+      </div>
+    </main>
+  </div>
+  <footer>Rendered from the real app code on branch claude/adoring-allen-ep1pdv with sample accounts, collections and users. Nothing here is live.</footer>
+</div>
+
+<script>
+const GROUPS = [
+  ['Admin', 'admin', [['admin-users','Users','/admin/users'],['admin-invites','Invites','/admin/invites'],['admin-support','Support inbox','/admin/support'],['admin-widgets','Widgets','/admin/home-presets'],['admin-collections','Collections','/admin/catalog'],['admin-sources','Sources','/admin/sources'],['admin-addons','Add-ons','/admin/addons']]],
+  ['Account', '', [['profiles','Profiles','/profiles'],['my-collections','My collections','/my-collections'],['my-widgets','My widgets','/my-widgets'],['media-servers','Connections','/media-servers'],['billing','Billing','/billing'],['cloud','Cloud','/cloud'],['activate','Link a TV','/activate']]],
+  ['Public', '', [['landing','Home','/'],['pricing','Pricing','/pricing'],['catalog','Catalog','/catalog'],['download','Download','/download'],['login','Sign in','/login'],['signup','Create account','/signup'],['support','Support','/support'],['privacy','Privacy','/privacy'],['terms','Terms','/terms']]],
+];
+const ALL = GROUPS.flatMap(g => g[2]);
+const idx = document.getElementById('idx'), pick = document.getElementById('pagePick');
+GROUPS.forEach(([name, cls, items]) => {
+  const d = document.createElement('div'); if (cls) d.className = cls;
+  d.innerHTML = `<h2>${name}</h2><ul>${items.map(([id,t,r]) => `<li><a href="#${id}" data-id="${id}">${t}<small>${r}</small></a></li>`).join('')}</ul>`;
+  idx.appendChild(d);
+  const og = document.createElement('optgroup'); og.label = name;
+  items.forEach(([id,t]) => og.appendChild(new Option(t, id))); pick.appendChild(og);
+});
+pick.addEventListener('change', () => { location.hash = pick.value; });
+let cur = 0;
+function show(id) {
+  let i = ALL.findIndex(p => p[0] === id); if (i < 0) i = 0; cur = i;
+  const [pid, t, r] = ALL[i];
+  document.getElementById('vTitle').textContent = t;
+  document.getElementById('vRoute').textContent = 'tryaxis.io' + r;
+  const di = document.getElementById('deskImg'), pi = document.getElementById('phoneImg');
+  di.src = `img/${pid}-desktop.jpg`; di.alt = `${t} on desktop`;
+  pi.src = `img/${pid}-phone.jpg`; pi.alt = `${t} on phone`;
+  document.querySelectorAll('.desk .scr, .phone .in').forEach(e => e.scrollTop = 0);
+  idx.querySelectorAll('a').forEach(a => { if (a.dataset.id === pid) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  pick.value = pid;
+}
+document.getElementById('prev').onclick = () => { location.hash = ALL[(cur - 1 + ALL.length) % ALL.length][0]; };
+document.getElementById('next').onclick = () => { location.hash = ALL[(cur + 1) % ALL.length][0]; };
+addEventListener('keydown', e => { if (e.target.closest('select')) return; if (e.key === 'ArrowRight') document.getElementById('next').click(); if (e.key === 'ArrowLeft') document.getElementById('prev').click(); });
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1) || 'admin-users');
+const frames = document.getElementById('frames');
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  const m = b.dataset.m;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.getElementById('deskF').hidden = m === 'phone';
+  document.getElementById('phoneF').hidden = m === 'desktop';
+  frames.className = 'frames' + (m === 'both' ? '' : ' only-' + m);
+}));
+</script>

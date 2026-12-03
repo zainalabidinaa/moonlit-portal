@@ -10,6 +10,7 @@ import { Badge } from '../../components/ui/Badge';
 import { AddonWidgetsDialog } from '../../components/catalog/AddonWidgetsDialog';
 import type { InstalledAddon } from '../../types';
 import { adminKicker, adminTitle, adminLede } from '../../components/admin/AdminUI';
+import { Loader } from '../../components/ui/Loader';
 
 // Bundled on every device regardless of what's in `installed_addons` — see
 // AddonRepository.swift's `managedURLs` comment: these are merged in-memory
@@ -267,7 +268,7 @@ export default function AddonsUpstreamsPage() {
         )}
 
         {loading ? (
-          <p className="text-muted text-sm">Loading…</p>
+          <Loader className="text-muted text-sm" />
         ) : addons.length === 0 ? (
           <p className="text-muted text-sm">No add-ons of your own added yet.</p>
         ) : (

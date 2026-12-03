@@ -103,13 +103,13 @@ export function FolderGrid({
               <button
                 onClick={(e) => { e.stopPropagation(); onMoveUp(i); }}
                 disabled={i === 0}
-                className="flex h-6 w-6 items-center justify-center rounded-lg bg-bg/80 font-mono text-[11px] text-muted backdrop-blur transition-colors hover:bg-accent hover:text-[#1a0b04] disabled:opacity-20"
+                className="flex h-6 w-6 items-center justify-center rounded-lg bg-bg/80 font-mono text-[11px] text-muted backdrop-blur transition-colors hover:bg-accent hover:text-[#06101f] disabled:opacity-20"
                 title="Move up"
               >↑</button>
               <button
                 onClick={(e) => { e.stopPropagation(); onMoveDown(i); }}
                 disabled={i === folders.length - 1}
-                className="flex h-6 w-6 items-center justify-center rounded-lg bg-bg/80 font-mono text-[11px] text-muted backdrop-blur transition-colors hover:bg-accent hover:text-[#1a0b04] disabled:opacity-20"
+                className="flex h-6 w-6 items-center justify-center rounded-lg bg-bg/80 font-mono text-[11px] text-muted backdrop-blur transition-colors hover:bg-accent hover:text-[#06101f] disabled:opacity-20"
                 title="Move down"
               >↓</button>
               <button

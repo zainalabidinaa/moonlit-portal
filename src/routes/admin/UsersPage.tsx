@@ -7,13 +7,15 @@ import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { DeleteUserModal } from '../../components/admin/DeleteUserModal';
 import { ServerAccessCell } from '../../components/admin/ServerAccessCell';
-import { StatTile, adminKicker, adminLede, adminSelect, adminTh, adminTitle } from '../../components/admin/AdminUI';
+import { PlanPill, StatTile, adminKicker, adminLede, adminSelect, adminTh, adminTitle } from '../../components/admin/AdminUI';
 import { grantExpiry, type ServerAccessSource } from '../../lib/serverAccess';
 import { lastActiveStatus, lastActiveLabel, formatRelativeTime, type ActiveStatus } from '../../lib/userActivity';
 import { describeSession } from '../../lib/mySessions';
 import type { SessionInfo, ActivityEntry } from '../../lib/userActivity';
 import { deviceName, osLabel, summarizeDevices, type UserDevice } from '../../lib/devices';
 import type { UserRole } from '../../types';
+import { Loader } from '../../components/ui/Loader';
+import { Glow } from '../../components/ui/Glow';
 
 type AdminUser = {
   id: string;
@@ -152,7 +154,7 @@ function ActivityDrawer({
   data?: { sessions: SessionInfo[]; activity: ActivityEntry[] };
   devices: UserDevice[];
 }) {
-  if (loading) return <p className="text-sm text-muted">Loading…</p>;
+  if (loading) return <Loader className="text-sm text-muted" />;
   if (error) return <p className="text-sm text-red-400">Couldn't load activity: {error}</p>;
   if (!data) return null;
 
@@ -476,7 +478,7 @@ export default function UsersPage() {
           <Button size="sm" variant="ghost" onClick={() => setReloadKey(k => k + 1)}>Refresh</Button>
         </div>
 
-        {loading && <p className="text-sm text-muted">Loading…</p>}
+        {loading && <Loader className="text-sm text-muted" />}
         {error && (
           <div className="mb-4 flex items-center gap-3">
             <p className="text-sm text-red-400">{error}</p>
@@ -493,11 +495,12 @@ export default function UsersPage() {
               <StatTile label="Friends & Family" value={stats.byRole.friends_family} note={stats.expiringSoon ? `${stats.expiringSoon} expire within 30 days` : 'None expiring soon'} tone={stats.expiringSoon ? 'warn' : undefined} />
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+            <div className="overflow-hidden surface-raised rounded-2xl">
               <div className="flex flex-wrap items-center gap-2.5 border-b border-border px-4 py-3">
                 <label className="relative">
                   <span className="sr-only">Search by email</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" strokeLinecap="round" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="pointer-events-none absolute z-10 left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" strokeLinecap="round" /></svg>
+                  <Glow size="line" active={!!query}>
                   <input
                     type="search"
                     value={query}
@@ -505,6 +508,7 @@ export default function UsersPage() {
                     placeholder="Search by email or name"
                     className="h-9 w-72 rounded-lg border border-border-strong bg-bg2 pl-9 pr-3 text-sm text-text outline-none placeholder:text-faint focus:border-accent"
                   />
+                  </Glow>
                 </label>
                 <label className="sr-only" htmlFor="users-plan-filter">Filter by plan</label>
                 <select
@@ -556,7 +560,7 @@ export default function UsersPage() {
                                 <div className="mt-0.5 truncate text-xs text-faint">Joined {new Date(u.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</div>
                               </td>
                               <td className="px-4 py-3.5">
-                                {isRoleExpired(u) ? <Badge variant="warning">Expired</Badge> : <span className="text-sm text-text">{ROLE_LABELS[u.role]}</span>}
+                                {isRoleExpired(u) ? <Badge variant="warning">Expired</Badge> : <PlanPill role={u.role}>{ROLE_LABELS[u.role]}</PlanPill>}
                               </td>
                               <td className="px-4 py-3.5 text-muted">
                                 {u.role === 'friends_family' ? (u.role_expires_at ? isoToDisplay(u.role_expires_at) : 'Never') : <span className="text-faint">—</span>}

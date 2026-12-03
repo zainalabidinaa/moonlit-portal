@@ -14,9 +14,11 @@
   "dependencies": {
     "@stripe/stripe-js": "^4.0.0",
     "@supabase/supabase-js": "^2.45.0",
+    "border-beam": "1.4.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.0"
+    "react-router-dom": "^6.26.0",
+    "thinking-orbs": "0.3.2"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.4.0",

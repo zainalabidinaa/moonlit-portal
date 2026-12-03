@@ -60,7 +60,7 @@ export function CollectionsShowcase({ collections, posters }: { collections: Col
             title="Collections, not an infinite scroll."
             lede="Open one and start at the top. Updated by the curators every week."
           />
-          <Link to="/catalog" className="inline-flex h-[46px] items-center gap-2 rounded-full border border-border-strong bg-white/[.06] px-5 text-[15px] font-semibold hover:bg-white/10">
+          <Link to="/catalog" className="btn btn-glass">
             All collections <span aria-hidden="true">→</span>
           </Link>
         </Reveal>

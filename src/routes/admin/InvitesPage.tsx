@@ -8,6 +8,7 @@ import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import type { InviteCode } from '../../types';
 import { adminKicker, adminTitle, adminLede, adminSelect } from '../../components/admin/AdminUI';
+import { Loader } from '../../components/ui/Loader';
 
 // `redeemed_streams` is the redeemer's LIVE profile state, not the code's
 // static `includes_streams` flag — the admin can grant/revoke streams directly
@@ -172,7 +173,7 @@ export default function InvitesPage() {
           </div>
         </div>
 
-        <div className="mb-6 rounded-2xl border border-border bg-surface p-5">
+        <div className="mb-6 surface-raised rounded-2xl p-5">
           <p className="mb-4 text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">New invite</p>
           <div className="flex flex-wrap items-end gap-4">
             <label className="grid gap-1.5">
@@ -232,9 +233,9 @@ export default function InvitesPage() {
         )}
 
         {loading ? (
-          <p className="text-muted text-sm">Loading…</p>
+          <Loader className="text-muted text-sm" />
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+          <div className="overflow-hidden surface-raised rounded-2xl">
             <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
               <span className="text-[13px] text-faint">{codes.length === 1 ? '1 code' : `${codes.length} codes`}</span>
               <Button size="sm" variant="ghost" onClick={handleDeleteAll} loading={deleting} disabled={codes.length === 0} className="hover:!border-red-400/50 hover:!text-red-400">

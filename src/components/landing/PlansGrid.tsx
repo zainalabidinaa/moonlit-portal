@@ -3,6 +3,7 @@ import { PLANS } from '../../lib/plans';
 import type { UserRole } from '../../types';
 import { CheckIcon } from './PlatformIcons';
 import { Reveal } from './Reveal';
+import { Glow } from '../ui/Glow';
 
 interface PlansGridProps {
   /** The signed-in visitor's role, to mark their current plan. */
@@ -17,19 +18,22 @@ export function PlansGrid({ currentRole }: PlansGridProps) {
         const current = currentRole === p.id;
         return (
           <Reveal key={p.id} delay={i * 80}>
+            <Glow size="md" colorVariant="ocean" strength={1} active={!!p.featured} className="h-full">
             <div
               className={`relative flex h-full flex-col gap-5 rounded-3xl border p-7 ${
                 p.featured
-                  ? 'border-accent/55 bg-[linear-gradient(180deg,rgba(255,122,61,.10),transparent_40%)] bg-surface shadow-glow-lg'
+                  ? 'border-white/[.12] bg-[linear-gradient(180deg,rgba(143,179,255,.10),transparent_40%)] bg-surface shadow-glow-lg'
                   : 'border-border bg-surface'
               }`}
             >
-              {(p.featured || current) && (
-                <span className="absolute -top-3 left-7 rounded-full bg-accent px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[.08em] text-[#1a0b04]">
-                  {current ? 'Your plan' : 'Most popular'}
-                </span>
-              )}
-              <div className="text-[15px] font-semibold">{p.name}</div>
+              <div className="flex items-center justify-between gap-3">
+                <div className="text-[15px] font-semibold">{p.name}</div>
+                {(p.featured || current) && (
+                  <span className="rounded-full bg-accent/[.14] px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[.12em] text-accent shadow-[inset_0_0_0_.5px_rgba(143,179,255,.45)]">
+                    {current ? 'Your plan' : 'Most popular'}
+                  </span>
+                )}
+              </div>
               <div className="flex items-baseline gap-1.5 leading-none tracking-[-0.04em] tabular-nums">
                 {p.price ? (
                   <>
@@ -50,20 +54,19 @@ export function PlansGrid({ currentRole }: PlansGridProps) {
                 ))}
               </ul>
               {current ? (
-                <Link to="/billing" className="inline-flex h-[46px] w-full items-center justify-center rounded-full border border-border-strong bg-white/[.06] text-[15px] font-semibold hover:bg-white/10">
+                <Link to="/billing" className="btn btn-glass btn-block">
                   Manage billing
                 </Link>
               ) : (
                 <Link
                   to={p.to}
-                  className={`inline-flex h-[46px] w-full items-center justify-center rounded-full text-[15px] font-semibold transition-[transform,background] hover:-translate-y-px ${
-                    p.featured ? 'bg-text text-[#0a0a0c] hover:bg-white' : 'border border-border-strong bg-white/[.06] hover:bg-white/10'
-                  }`}
+                  className={`btn btn-block ${p.featured ? 'btn-primary' : 'btn-glass'}`}
                 >
                   {p.cta}
                 </Link>
               )}
             </div>
+            </Glow>
           </Reveal>
         );
       })}

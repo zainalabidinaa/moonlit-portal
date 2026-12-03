@@ -16,7 +16,7 @@ export default function AuthConfirmPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-bg p-4">
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-surface p-8 text-center">
+      <div className="w-full max-w-sm surface-raised rounded-2xl p-8 text-center">
         {failed ? (
           <>
             <h1 className="text-xl font-bold text-text">This link has expired</h1>

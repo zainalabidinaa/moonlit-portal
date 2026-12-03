@@ -12,6 +12,7 @@ import {
   type SourceKind,
 } from '../../lib/catalogSources';
 import { adminKicker, adminTitle, adminLede } from '../../components/admin/AdminUI';
+import { Loader } from '../../components/ui/Loader';
 
 const PAGE_SIZE = 250;
 
@@ -86,7 +87,7 @@ export default function CatalogSourcesPage() {
           <Button size="sm" variant="ghost" onClick={() => setReloadKey((k) => k + 1)}>Refresh</Button>
         </div>
 
-        {loading && <p className="text-sm text-muted">Loading…</p>}
+        {loading && <Loader className="text-sm text-muted" />}
         {error && <p className="text-sm text-red-400">{error}</p>}
 
         {!loading && !error && (

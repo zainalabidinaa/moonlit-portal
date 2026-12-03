@@ -98,7 +98,7 @@ export default function SupportPage() {
     setMessage('');
   }
 
-  const fieldClass = 'h-[46px] w-full rounded-[10px] border border-border-strong bg-bg2 px-3.5 text-[15px] text-text outline-none transition-[border-color,box-shadow] focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,122,61,.12)]';
+  const fieldClass = 'h-[46px] w-full rounded-xl border border-white/[.08] bg-white/[.025] px-3.5 text-[15px] text-text outline-none transition-[border-color,box-shadow] focus:border-accent focus:shadow-[0_0_0_3px_rgba(143,179,255,.12)]';
 
   return (
     <div className="min-h-screen bg-bg">
@@ -106,7 +106,7 @@ export default function SupportPage() {
 
       <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-[calc(var(--nav-h)+72px)] md:px-8 md:pt-[calc(var(--nav-h)+110px)]">
         <div className="mb-14 grid max-w-[720px] gap-4">
-          <p className="text-xs font-semibold uppercase tracking-[.12em] text-accent">Support</p>
+          <p className="kicker">Support</p>
           <h1 className="text-[clamp(40px,6vw,72px)] font-semibold leading-[1.05]">How can we help?</h1>
           <p className="max-w-[36em] text-lg text-muted">
             A person reads every message. Tell us what happened and on which device, and we will get back to you by email. Prefer your own mail app? Write to{' '}
@@ -117,7 +117,7 @@ export default function SupportPage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-[72px]">
           <div className="grid content-start gap-3.5">
             {helps.map((h) => (
-              <div key={h.title} className="grid gap-1.5 rounded-2xl border border-border bg-surface p-[22px]">
+              <div key={h.title} className="grid gap-1.5 surface-raised rounded-2xl p-[22px]">
                 <b className="text-base font-semibold">{h.title}</b>
                 <p className="text-[14.5px] text-muted">{h.body}</p>
                 <Link to={h.to} className="text-sm font-medium text-accent">{h.cta} →</Link>

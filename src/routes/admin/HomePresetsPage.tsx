@@ -12,6 +12,7 @@ import { fetchAllRows } from '../../lib/fetchAllRows';
 import { splitFoldersIntoStandaloneWidgets } from '../../lib/splitFolders';
 import type { Collection, Folder, HomePreset, HomePresetItem } from '../../types';
 import { adminKicker, adminTitle, adminLede } from '../../components/admin/AdminUI';
+import { Loader } from '../../components/ui/Loader';
 
 function slugify(name: string) {
   return name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -651,7 +652,7 @@ export default function HomePresetsPage() {
   if (loading) {
     return (
       <AppShell>
-        <p className="text-faint">Loading…</p>
+        <Loader className="text-faint" />
       </AppShell>
     );
   }
@@ -726,7 +727,7 @@ export default function HomePresetsPage() {
       </div>
 
       {selectedPreset && showPresetPanel && (
-        <div className="mb-5 rounded-xl border border-border bg-surface p-5">
+        <div className="mb-5 surface-raised rounded-xl p-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1 block text-xs font-medium text-faint">Name</span>

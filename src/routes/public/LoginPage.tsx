@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { AuthLayout } from '../../components/layout/AuthLayout';
+import { Glow } from '../../components/ui/Glow';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -121,7 +122,7 @@ export default function LoginPage() {
             <Input id="password" label="Password" type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" />
             {error && <p className="text-xs text-red-400">{error}</p>}
             {success && <p className="text-xs text-cyan">{success}</p>}
-            <Button type="submit" loading={loading} className="w-full">Sign in</Button>
+            <Glow className="w-full"><Button type="submit" loading={loading} className="w-full">Sign in</Button></Glow>
             <div className="flex items-center gap-3 text-xs uppercase tracking-[.1em] text-faint before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">or</div>
             <Button type="button" variant="ghost" onClick={handleMagicLink} disabled={loading} className="w-full">Email me a sign-in link</Button>
             <p className="text-[13px] text-faint">

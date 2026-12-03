@@ -12,6 +12,7 @@ import { TAB_FLAG, TILE_SHAPES, tileAspectClass, type WidgetTab } from './Widget
 import { LANGUAGE_ISO_BY_FOLDER_NAME, LanguageHubRailsEditor } from './LanguageHubRailsEditor';
 import type { Folder, FolderSource, FolderCatalog, InstalledAddon } from '../../types';
 import { SourceRowTitle, useListNames } from './SourceRowTitle';
+import { Loader } from '../ui/Loader';
 
 const TABS: { id: WidgetTab; label: string }[] = [
   { id: 'home', label: 'Home' },
@@ -576,7 +577,7 @@ function ImportFolderPanel({
       />
       <div className="max-h-72 overflow-y-auto rounded-lg border border-border-strong">
         {loading ? (
-          <p className="p-3 text-[12.5px] text-faint">Loading…</p>
+          <Loader className="p-3 text-[12.5px] text-faint" />
         ) : filtered.length === 0 ? (
           <p className="p-3 text-[12.5px] text-faint">No matches.</p>
         ) : (
@@ -600,7 +601,7 @@ function ImportFolderPanel({
         )}
       </div>
       <div className="mt-2 flex justify-end">
-        <button onClick={onCancel} className="rounded-lg border border-border-strong px-3 py-1.5 text-[12.5px] text-muted hover:text-text">Cancel</button>
+        <button onClick={onCancel} className="btn btn-glass btn-xs">Cancel</button>
       </div>
     </div>
   );
@@ -630,7 +631,7 @@ function AddFolderComposer({ onSave, onCancel, allowBulk }: {
         <div className="flex items-center justify-between">
           <button onClick={() => setBulk(false)} className="text-[11.5px] text-muted hover:text-accent">← One at a time</button>
           <div className="flex gap-2">
-            <button onClick={onCancel} className="rounded-lg border border-border-strong px-3 py-2 text-[12.5px] text-muted hover:text-text">Cancel</button>
+            <button onClick={onCancel} className="btn btn-glass btn-xs">Cancel</button>
             <button
               onClick={() => { if (parsed.length) onSave(parsed); }}
               className="rounded-lg bg-accent px-3.5 py-2 text-[12.5px] font-semibold text-[#160a04] hover:bg-accent-2"
@@ -657,7 +658,7 @@ function AddFolderComposer({ onSave, onCancel, allowBulk }: {
           Add several →
         </button>
       )}
-      <button onClick={onCancel} className="rounded-lg border border-border-strong px-3 py-2 text-[12.5px] text-muted hover:text-text">Cancel</button>
+      <button onClick={onCancel} className="btn btn-glass btn-xs">Cancel</button>
       <button
         onClick={() => { if (name.trim()) onSave([name.trim()]); }}
         className="rounded-lg bg-accent px-3.5 py-2 text-[12.5px] font-semibold text-[#160a04] hover:bg-accent-2"
