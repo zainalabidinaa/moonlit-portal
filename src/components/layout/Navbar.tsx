@@ -164,7 +164,7 @@ export function Navbar({ transparent = false, wide = false }: NavbarProps) {
                       id="axis-account-menu"
                       role="dialog"
                       aria-label="Account and profiles"
-                      className="account-menu-popover absolute right-0 top-[calc(100%+12px)] z-[60] w-[min(380px,calc(100vw-24px))] rounded-2xl border border-white/20 bg-[rgba(24,24,28,.76)] p-6 text-text shadow-[0_24px_64px_rgba(0,0,0,.58)] backdrop-blur-2xl backdrop-saturate-150"
+                      className="account-menu-popover absolute right-0 top-[calc(100%+12px)] z-[60] w-[min(380px,calc(100vw-24px))] rounded-2xl border border-white/[.12] bg-[rgba(16,18,23,.97)] p-6 text-text shadow-[0_24px_64px_rgba(0,0,0,.58)] backdrop-blur-2xl backdrop-saturate-150"
                     >
                       <div>
                         <h2 className="text-[21px] font-semibold tracking-[-.03em]">Who’s watching?</h2>
