@@ -7,7 +7,7 @@ import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { DeleteUserModal } from '../../components/admin/DeleteUserModal';
 import { ServerAccessCell } from '../../components/admin/ServerAccessCell';
-import { PlanPill, StatTile, adminKicker, adminLede, adminSelect, adminTh, adminTitle } from '../../components/admin/AdminUI';
+import { PlanPill, StatTile, adminLede, adminSelect, adminTh, adminTitle } from '../../components/admin/AdminUI';
 import { grantExpiry, type ServerAccessSource } from '../../lib/serverAccess';
 import { lastActiveStatus, lastActiveLabel, formatRelativeTime, type ActiveStatus } from '../../lib/userActivity';
 import { describeSession } from '../../lib/mySessions';
@@ -117,7 +117,7 @@ function activityTitle(entry: ActivityEntry): string {
 function DevicesList({ devices }: { devices: UserDevice[] }) {
   return (
     <div>
-      <p className="text-xs uppercase tracking-wide text-muted font-medium mb-2">Devices</p>
+      <p className="text-[12.5px] text-muted font-medium mb-2">Devices</p>
       {devices.length === 0 ? (
         <p className="text-sm text-muted/60">No app devices yet</p>
       ) : (
@@ -163,7 +163,7 @@ function ActivityDrawer({
       <DevicesList devices={devices} />
       <div className="grid grid-cols-1 gap-4">
       <div>
-        <p className="text-xs uppercase tracking-wide text-muted font-medium mb-2">Sign-ins</p>
+        <p className="text-[12.5px] text-muted font-medium mb-2">Sign-ins</p>
         {data.sessions.length === 0 ? (
           <p className="text-sm text-muted/60">No sessions yet</p>
         ) : (
@@ -184,7 +184,7 @@ function ActivityDrawer({
         )}
       </div>
       <div>
-        <p className="text-xs uppercase tracking-wide text-muted font-medium mb-2">Recent activity</p>
+        <p className="text-[12.5px] text-muted font-medium mb-2">Recent activity</p>
         {data.activity.length === 0 ? (
           <p className="text-sm text-muted/60">No activity yet</p>
         ) : (
@@ -471,7 +471,6 @@ export default function UsersPage() {
       <div>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className={adminKicker}>People</p>
             <h1 className={`mt-2 ${adminTitle}`}>Users</h1>
             <p className={adminLede}>Every Axis account, with plan controls and account activity one click away.</p>
           </div>
@@ -589,7 +588,7 @@ export default function UsersPage() {
                                 <td colSpan={5} className="px-4 pb-5 pt-1">
                                   <div role="region" className="grid gap-5 md:grid-cols-3" aria-label={`Details for ${u.email ?? 'selected user'}`}>
                                     <section className="grid content-start gap-2.5">
-                                      <p className="text-[11px] font-semibold uppercase tracking-[.08em] text-muted">Plan access</p>
+                                      <p className="text-[12.5px] font-semibold text-muted">Plan access</p>
                                       <label className="grid gap-1.5">
                                         <span className="text-xs text-muted">Plan</span>
                                         <select value={u.role} onChange={e => handleRoleChange(u.user_id, e.target.value as UserRole)} disabled={changingRole === u.user_id} className={`${adminSelect} h-9 w-full text-sm`}>
@@ -609,11 +608,11 @@ export default function UsersPage() {
                                       )}
                                     </section>
                                     <section className="grid content-start gap-2.5">
-                                      <p className="text-[11px] font-semibold uppercase tracking-[.08em] text-muted">Server access</p>
+                                      <p className="text-[12.5px] font-semibold text-muted">Server access</p>
                                       <ServerAccessCell user={u} busy={changingServer === u.user_id} onGrant={preset => patchServerAccess(u.user_id, true, grantExpiry(preset))} onRevoke={() => patchServerAccess(u.user_id, false, null)} />
                                     </section>
                                     <section className="grid content-start gap-2.5">
-                                      <p className="text-[11px] font-semibold uppercase tracking-[.08em] text-muted">Devices and activity</p>
+                                      <p className="text-[12.5px] font-semibold text-muted">Devices and activity</p>
                                       <ActivityDrawer loading={activityLoading === u.user_id} error={activityError[u.user_id]} data={activityByUser[u.user_id]} devices={u.devices ?? []} />
                                     </section>
                                   </div>

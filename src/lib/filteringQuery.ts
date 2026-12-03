@@ -146,7 +146,7 @@ export function orderingSeedsVoteCount(ordering: FilteringOrdering): string | nu
 /** A combination that can only ever return nothing, surfaced before saving. */
 export function filteringValidationMessage(state: FilteringState): string | null {
   if (state.period === 'upcoming' && state.releaseStatus === 'released') {
-    return 'Upcoming period with Released status can never match anything — pick one or the other.'
+    return 'Upcoming period with Released status can never match anything. Pick one or the other.'
   }
   return null
 }

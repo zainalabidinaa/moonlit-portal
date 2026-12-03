@@ -29,17 +29,8 @@ export function CtaBand({ posters, signedIn }: CtaBandProps) {
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <Reveal>
           <div className="group relative grid overflow-hidden rounded-3xl border border-border bg-surface lg:grid-cols-[1.05fr_.95fr]">
-            <div
-              className="pointer-events-none absolute inset-0"
-              aria-hidden="true"
-              style={{
-                background:
-                  'radial-gradient(60% 80% at 85% 60%, rgba(143,179,255,.22), transparent 60%), radial-gradient(40% 50% at 10% 0%, rgba(255,255,255,.05), transparent 70%)',
-              }}
-            />
 
             <div className="relative grid content-center gap-4 px-7 pb-4 pt-10 md:px-12 md:pt-14 lg:py-16">
-              <p className="kicker">Ready when you are</p>
               <h2 className="max-w-[12em] text-[clamp(32px,4.4vw,52px)] font-semibold leading-[1.04]">
                 Tonight is already picked.
               </h2>

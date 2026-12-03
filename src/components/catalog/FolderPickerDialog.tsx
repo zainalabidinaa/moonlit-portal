@@ -52,7 +52,7 @@ export function FolderPickerDialog({ title, folders, selectedIds, onClose, onApp
       <div className="flex max-h-[88vh] w-[520px] max-w-full flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface">
         <div className="flex items-center border-b border-border px-5 py-4">
           <h2 className="text-base font-semibold text-text">{title} — folders</h2>
-          <span className="ml-auto rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted">
+          <span className="ml-auto rounded-full bg-surface-2 px-2 py-0.5 text-[12.5px] font-semibold text-muted">
             {folders.length} folder{folders.length === 1 ? '' : 's'}
           </span>
         </div>
@@ -93,7 +93,7 @@ export function FolderPickerDialog({ title, folders, selectedIds, onClose, onApp
             </div>
           </div>
           <p className="text-xs text-faint">
-            Applies to both modes — the same choice limits the folder tiles and decides which folders
+            Applies to both modes: the same choice limits the folder tiles and decides which folders
             become content rows. At least one folder is required.
           </p>
         </div>

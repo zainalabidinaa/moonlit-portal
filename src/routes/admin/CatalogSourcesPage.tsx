@@ -11,7 +11,7 @@ import {
   type SourceHealth,
   type SourceKind,
 } from '../../lib/catalogSources';
-import { adminKicker, adminTitle, adminLede } from '../../components/admin/AdminUI';
+import { adminTitle, adminLede } from '../../components/admin/AdminUI';
 import { Loader } from '../../components/ui/Loader';
 
 const PAGE_SIZE = 250;
@@ -78,7 +78,6 @@ export default function CatalogSourcesPage() {
       <div>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className={adminKicker}>Catalog</p>
             <h1 className={`mt-2 ${adminTitle}`}>Sources</h1>
             <p className={adminLede}>
               Every list the apps read, where it comes from, and whether it is healthy.
@@ -131,12 +130,12 @@ export default function CatalogSourcesPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-bg">
-                    <th className="px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">List</th>
-                    <th className="px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Source</th>
-                    <th className="px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Refresh</th>
-                    <th className="px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Last refresh</th>
-                    <th className="px-4 py-3 text-right text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Items</th>
-                    <th className="px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Health</th>
+                    <th className="px-4 py-3 text-left text-[12.5px] font-semibold text-muted">List</th>
+                    <th className="px-4 py-3 text-left text-[12.5px] font-semibold text-muted">Source</th>
+                    <th className="px-4 py-3 text-left text-[12.5px] font-semibold text-muted">Refresh</th>
+                    <th className="px-4 py-3 text-left text-[12.5px] font-semibold text-muted">Last refresh</th>
+                    <th className="px-4 py-3 text-right text-[12.5px] font-semibold text-muted">Items</th>
+                    <th className="px-4 py-3 text-left text-[12.5px] font-semibold text-muted">Health</th>
                     <th className="px-4 py-3" />
                   </tr>
                 </thead>

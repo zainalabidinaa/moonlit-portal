@@ -39,7 +39,6 @@ export default function PricingPage() {
 
       <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-[calc(var(--nav-h)+72px)] md:px-8 md:pt-[calc(var(--nav-h)+110px)]">
         <div className="mx-auto mb-14 grid max-w-[680px] justify-items-center gap-4 text-center">
-          <p className="kicker">Pricing</p>
           <h1 className="text-[clamp(40px,6vw,72px)] font-semibold leading-[1.05]">Simple, honest pricing.</h1>
           <p className="max-w-[36em] text-lg text-muted">Pick the plan that fits how you watch. Every plan includes the full curated catalog and every device.</p>
         </div>
@@ -48,14 +47,14 @@ export default function PricingPage() {
         <p className="mt-[18px] text-center text-[13px] text-faint">Prices in USD, billed monthly through Stripe. Streams are simultaneous streams per account.</p>
 
         <div className="mt-[72px]">
-          <Reveal className="mb-9"><SectionHead kicker="Compare" title="What's in each plan." /></Reveal>
+          <Reveal className="mb-9"><SectionHead title="What's in each plan." /></Reveal>
           <div className="overflow-x-auto surface-raised rounded-2xl px-3 py-1.5">
             <table className="w-full min-w-[640px] border-collapse text-[14.5px]">
               <thead>
                 <tr>
                   <th className="border-b border-border px-3 py-3.5" />
                   {['Friends & Family', 'Spotlight', 'Studio'].map((h, i) => (
-                    <th key={h} className={`w-1/5 border-b border-border px-3 py-3.5 text-center text-[13px] font-semibold uppercase tracking-[.04em] text-muted ${i === 1 ? 'bg-accent/[.06]' : ''}`}>{h}</th>
+                    <th key={h} className={`w-1/5 border-b border-border px-3 py-3.5 text-center text-[13px] font-semibold text-muted ${i === 1 ? 'bg-accent/[.06]' : ''}`}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -76,7 +75,6 @@ export default function PricingPage() {
         <div className="mt-[72px] grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-[72px]">
           <Reveal>
             <SectionHead
-              kicker="Questions"
               title="Before you subscribe."
               lede={<>Anything else, ask us on the <Link to="/support" className="text-accent">Support page</Link>.</>}
             />

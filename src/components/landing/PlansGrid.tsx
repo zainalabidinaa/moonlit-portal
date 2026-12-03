@@ -22,14 +22,14 @@ export function PlansGrid({ currentRole }: PlansGridProps) {
             <div
               className={`relative flex h-full flex-col gap-5 rounded-3xl border p-7 ${
                 p.featured
-                  ? 'border-white/[.12] bg-[linear-gradient(180deg,rgba(143,179,255,.10),transparent_40%)] bg-surface shadow-glow-lg'
+                  ? 'border-white/[.12] bg-surface-2'
                   : 'border-border bg-surface'
               }`}
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="text-[15px] font-semibold">{p.name}</div>
                 {(p.featured || current) && (
-                  <span className="rounded-full bg-accent/[.14] px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[.12em] text-accent shadow-[inset_0_0_0_.5px_rgba(143,179,255,.45)]">
+                  <span className="rounded-full bg-accent/[.14] px-2.5 py-1 text-[12px] font-medium text-accent shadow-[inset_0_0_0_.5px_rgba(143,179,255,.45)]">
                     {current ? 'Your plan' : 'Most popular'}
                   </span>
                 )}

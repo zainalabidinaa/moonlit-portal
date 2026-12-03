@@ -11,7 +11,7 @@ import { cloneCollection } from '../../lib/cloneCollection';
 import { fetchAllRows } from '../../lib/fetchAllRows';
 import { splitFoldersIntoStandaloneWidgets } from '../../lib/splitFolders';
 import type { Collection, Folder, HomePreset, HomePresetItem } from '../../types';
-import { adminKicker, adminTitle, adminLede } from '../../components/admin/AdminUI';
+import { adminTitle, adminLede } from '../../components/admin/AdminUI';
 import { Loader } from '../../components/ui/Loader';
 
 function slugify(name: string) {
@@ -35,7 +35,7 @@ function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void 
     <button
       onClick={() => onChange(!on)}
       className={`relative h-5 w-9 flex-none rounded-full transition-colors ${on ? 'bg-accent' : 'border border-border bg-surface-2'}`}
-      title={on ? 'Active — visible to Spotlight/Friends & Family' : 'Inactive — hidden from the app'}
+      title={on ? 'Active: visible to Spotlight and Friends & Family' : 'Inactive: hidden from the app'}
     >
       <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${on ? 'translate-x-4' : 'translate-x-0.5'}`} />
     </button>
@@ -292,7 +292,7 @@ export default function HomePresetsPage() {
   const NAME_FILTER = /latest|genre/i;
 
   async function repairLinkedWidgets() {
-    if (!confirm('Scan for the "Latest" and "Genres" widgets specifically, and give each tab its own independent copy? All widgets stay — only their linkage changes.')) return;
+    if (!confirm('Scan for the "Latest" and "Genres" widgets specifically, and give each tab its own independent copy? All widgets stay; only their linkage changes.')) return;
     setRepairing(true);
     try {
       let presetFixed = 0;
@@ -588,7 +588,7 @@ export default function HomePresetsPage() {
       alert('This widget needs at least two folders to split.');
       return;
     }
-    if (!confirm(`Split “${card.collection.name}” into ${chosen.length} standalone widgets — one per folder? Each becomes its own widget (own tabs, rename, sources); the original is replaced.`)) return;
+    if (!confirm(`Split “${card.collection.name}” into ${chosen.length} standalone widgets, one per folder? Each becomes its own widget (own tabs, rename, sources); the original is replaced.`)) return;
 
     const outcome = await splitFoldersIntoStandaloneWidgets({
       folders: chosen,
@@ -673,12 +673,11 @@ export default function HomePresetsPage() {
     <AppShell>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className={adminKicker}>Catalog</p>
           <h1 className={`mt-2 ${adminTitle}`}>Widgets</h1>
           <p className={adminLede}>
             {mode === 'all'
-              ? 'Every Home/Movies/Series widget — build and publish them here.'
-              : <>Editing <span className="text-accent">{selectedPreset?.name}</span>'s widget list for this tab. Curated home layouts for Spotlight/Friends & Family — only <span className="text-accent">active</span> presets show up in the app.</>}
+              ? 'Every Home, Movies and Series widget. Build and publish them here.'
+              : <>Editing <span className="text-accent">{selectedPreset?.name}</span>'s widget list for this tab. Curated home layouts for Spotlight and Friends &amp; Family. Only <span className="text-accent">active</span> presets show up in the app.</>}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -770,7 +769,7 @@ export default function HomePresetsPage() {
         onOpenBrowseHub={(hub) => {
           const collection = hub === 'genre' ? genresCollection : languagesCollection;
           if (!collection) {
-            alert(`No "${hub === 'genre' ? 'Genres' : 'Languages'}" collection found to edit — create one from "All Widgets" first.`);
+            alert(`No "${hub === 'genre' ? 'Genres' : 'Languages'}" collection found to edit. Create one from "All Widgets" first.`);
             return;
           }
           setScreen({ kind: 'editor', collectionId: collection.id });

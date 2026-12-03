@@ -267,8 +267,8 @@ function WidgetCard({
   return (
     <div className={`grid grid-rows-[auto_1fr_auto] overflow-hidden surface-raised rounded-2xl transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-border-strong ${w.isHidden ? 'opacity-55' : ''}`}>
       <div className="flex items-center gap-2.5 px-4 pt-3.5">
-        <span className="w-5 font-mono text-[11px] text-faint">{String(index + 1).padStart(2, '0')}</span>
-        <span className={`rounded-[5px] border px-1.5 py-0.5 font-mono text-[10.5px] tracking-[.06em] ${KIND_COLOR[kind] ?? 'border-border-strong text-muted'}`}>{KIND_LABEL[kind] ?? kind}</span>
+        <span className="w-5 text-[12.5px] tabular-nums text-faint">{index + 1}</span>
+        <span className={`rounded-[5px] border px-1.5 py-0.5 text-[12px] ${KIND_COLOR[kind] ?? 'border-border-strong text-muted'}`}>{KIND_LABEL[kind] ?? kind}</span>
         <span className="ml-auto flex gap-1">
           <button type="button" aria-label="Move up" disabled={index === 0} onClick={() => onMove(-1)} className="grid h-7 w-7 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text disabled:opacity-30">↑</button>
           <button type="button" aria-label="Move down" disabled={index === count - 1} onClick={() => onMove(1)} className="grid h-7 w-7 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text disabled:opacity-30">↓</button>
@@ -418,7 +418,6 @@ export default function MyWidgetsPage() {
     <AppShell>
       <div className="mb-2 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="kicker">Your Home</p>
           <h1 className="mt-2 text-[34px] font-semibold leading-tight tracking-tight">My widgets</h1>
           <p className="mt-2 max-w-[46em] text-[15px] text-muted">
             Your own rows on Axis’s Home, Movies and Series tabs. They belong to this profile only and sync to Mac, iPhone and the web. Axis’s shared layout is never changed.
@@ -439,7 +438,7 @@ export default function MyWidgetsPage() {
           {TABS.map((t) => (
             <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => setTab(t.id)}
               className={`h-8 rounded-full px-4 text-[13px] font-medium transition-colors ${tab === t.id ? 'bg-surface-2 text-text' : 'text-muted hover:text-text'}`}>
-              {t.label}<span className="ml-1.5 font-mono text-[10.5px] opacity-60">{counts[t.id]}</span>
+              {t.label}<span className="ml-1.5 text-[12px] tabular-nums opacity-60">{counts[t.id]}</span>
             </button>
           ))}
         </div>

@@ -2,7 +2,7 @@ import LegalPage from './LegalPage';
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" label="Privacy">
+    <LegalPage title="Privacy policy">
       <section>
         <h2>Introduction</h2>
         <p>At Axis, we recognise that the information entrusted to us deserves care and consideration. This Privacy Policy explains the categories of information we handle in connection with the Axis applications, website and related services, the purposes for which that information is used, and the choices and rights that may be available to you.</p>

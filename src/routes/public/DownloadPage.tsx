@@ -24,7 +24,6 @@ export default function DownloadPage() {
 
       <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-[calc(var(--nav-h)+72px)] md:px-8 md:pt-[calc(var(--nav-h)+110px)]">
         <div className="mb-14 grid max-w-[720px] gap-4">
-          <p className="kicker">Download</p>
           <h1 className="text-[clamp(40px,6vw,72px)] font-semibold leading-[1.05]">Axis on every screen.</h1>
           <p className="max-w-[36em] text-lg text-muted">
             Axis for Windows and Android TV is out now, and the Mac, iPhone and iPad betas are open on TestFlight. Apple TV is next. Axis also runs in any modern browser today.
@@ -110,14 +109,14 @@ export default function DownloadPage() {
 
         <div id="release-notes" className="mt-14 grid gap-10 scroll-mt-24 lg:grid-cols-[1fr_1.5fr] lg:gap-[72px]">
           <Reveal>
-            <SectionHead kicker="Release notes" title="What's new on Mac." lede="Axis for Mac updates through TestFlight. Here is what the last releases changed." />
+            <SectionHead title="What's new on Mac." lede="Axis for Mac updates through TestFlight. Here is what the last releases changed." />
           </Reveal>
           <div className="grid gap-4">
             {notes.map((n) => (
               <div key={n.version} className="surface-raised rounded-2xl px-[22px] py-5">
                 <div className="flex items-baseline justify-between gap-3 font-semibold">
                   Version {n.version}
-                  <small className="font-mono text-xs font-normal text-faint">{n.date}</small>
+                  <small className="text-[13px] font-normal tabular-nums text-faint">{n.date}</small>
                 </div>
                 <ul className="mt-2.5 grid list-disc gap-1.5 pl-[18px] text-[14.5px] text-muted">
                   {n.items.map((it) => <li key={it}>{it}</li>)}

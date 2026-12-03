@@ -135,7 +135,7 @@ export function AddSourceDialog({ open, folderName, onClose, onAdd }: Props) {
                   }`}
                 >
                   <span>{d.title}</span>
-                  <span className="font-mono text-[10px] uppercase text-faint">{d.media_type}</span>
+                  <span className="text-[12.5px] text-faint">{d.media_type}</span>
                 </button>
               ))}
               {definitions !== null && shown.length === 0 && <p className="p-4 text-sm text-muted">No lists match.</p>}

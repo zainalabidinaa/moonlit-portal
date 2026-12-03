@@ -45,7 +45,7 @@ function CollectionCard({ col }: { col: CollectionWithFolders }) {
           <div className="absolute inset-0 bg-surface-2" />
         )}
         <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(8,8,10,.92),rgba(8,8,10,.2)_60%,transparent)]" />
-        <span className="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/55 px-2 py-1 font-mono text-[10.5px]">
+        <span className="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/55 px-2 py-1 text-[12px] font-medium tabular-nums">
           {isGrouped ? `${col.folders.length} groups` : `${sources} source${sources === 1 ? '' : 's'}`}
         </span>
         <div className="absolute inset-x-3.5 bottom-3">
@@ -77,12 +77,12 @@ function CollectionCard({ col }: { col: CollectionWithFolders }) {
                     <b className="block truncate text-sm font-semibold">{f.name}</b>
                     <small className="block truncate text-xs text-faint">{f.catalogs.map(catalogLabel).slice(0, 2).join(' · ') || 'No sources configured'}</small>
                   </div>
-                  <span className="font-mono text-[11px] text-muted">{f.sourceCount} src</span>
+                  <span className="text-[12.5px] tabular-nums text-muted">{f.sourceCount} {f.sourceCount === 1 ? 'source' : 'sources'}</span>
                 </div>
               ))
             : (col.folders[0]?.catalogs ?? []).map((c) => (
                 <div key={c.id} className="flex items-center gap-3 rounded-xl border border-border bg-bg2 px-3 py-2.5">
-                  <span className="font-mono text-[10.5px] uppercase text-faint">{c.media_type}</span>
+                  <span className="text-[12px] text-faint">{c.media_type}</span>
                   <div className="min-w-0">
                     <span className="block truncate text-sm font-medium">{catalogLabel(c)}</span>
                     <span className="block truncate font-mono text-[11px] text-faint">{c.catalog_id}{c.genre ? ` · ${c.genre}` : ''}</span>
@@ -152,7 +152,6 @@ export default function CollectionsPage() {
 
       <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-[calc(var(--nav-h)+72px)] md:px-8 md:pt-[calc(var(--nav-h)+110px)]">
         <div className="mb-10 grid max-w-[720px] gap-4">
-          <p className="kicker">The catalog</p>
           <h1 className="text-[clamp(40px,6vw,72px)] font-semibold leading-[1.05]">Every collection on Axis.</h1>
           <p className="max-w-[36em] text-lg text-muted">
             {loading ? 'Loading collections…' : `${collections.length} collections and ${totalGroups} groups, put together by curators with their own artwork. Open one in the app and start at the top.`}
@@ -196,7 +195,7 @@ export default function CollectionsPage() {
 
         {trending.length > 0 && (
           <div className="mt-20">
-            <SectionHead kicker="Trending now" title="What households are watching this week." className="mb-9" />
+            <SectionHead title="What households are watching this week." className="mb-9" />
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-8">
               {trending.map((t) => {
                 const src = posterUrl(t);

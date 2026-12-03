@@ -157,7 +157,7 @@ export default function MediaServersPage() {
     <AppShell wide={false}>
       <div className="mx-auto grid max-w-[820px] gap-7">
         <header>
-          <p className="text-xs font-semibold uppercase tracking-[.13em] text-accent">Account settings</p>
+          <p className="text-[12.5px] font-semibold text-accent">Account settings</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-tight">Connections</h1>
           <p className="mt-2 text-[15px] text-muted">Your Jellyfin and Plex connections sync with your account across devices. Choose which profiles can use personal connections.</p>
         </header>

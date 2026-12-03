@@ -153,7 +153,7 @@ export function AddonWidgetsDialog({ manifestUrl, addonLabel, onClose, onAdded }
         <div className="flex items-center border-b border-border px-5 py-4">
           <h2 className="text-base font-semibold text-text">Addon Widgets — {title}</h2>
           {manifest && (
-            <span className="ml-3 rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted">
+            <span className="ml-3 rounded-full bg-surface-2 px-2 py-0.5 text-[12.5px] font-semibold text-muted">
               {groups.trees.length} widget{groups.trees.length === 1 ? '' : 's'}
             </span>
           )}
@@ -209,7 +209,7 @@ export function AddonWidgetsDialog({ manifestUrl, addonLabel, onClose, onAdded }
                             {tree.folders.length} section{tree.folders.length === 1 ? '' : 's'} · {tree.folders.map((f) => f.name).join(', ')}
                           </span>
                         </span>
-                        <span className="flex-none rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted">
+                        <span className="flex-none rounded-full bg-surface-2 px-2 py-0.5 text-[12.5px] font-semibold text-muted">
                           {kindLabel}
                         </span>
                       </button>

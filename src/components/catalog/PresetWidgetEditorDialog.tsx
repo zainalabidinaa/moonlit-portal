@@ -197,13 +197,13 @@ export function PresetWidgetEditorDialog({ item, onClose, onRemove, onSaved }: P
           ) : isFiltering && filtering ? (
             <div className="flex flex-col gap-4">
               <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wide text-faint">Name</span>
+                <span className="text-[12.5px] font-semibold text-faint">Name</span>
                 <input value={title} onChange={(e) => setTitle(e.target.value)} className={inputClass} placeholder="Widget name" />
               </label>
               <FilteringWidgetFields value={filtering} onChange={setFiltering} />
               {filteringParams.length > 0 && (
                 <details className="rounded-xl border border-border px-4 py-2">
-                  <summary className="cursor-pointer py-1 text-xs font-semibold uppercase tracking-wide text-faint">
+                  <summary className="cursor-pointer py-1 text-[12.5px] font-semibold text-faint">
                     Published parameters
                   </summary>
                   {filteringParams.map(([key, value]) => (
@@ -218,13 +218,13 @@ export function PresetWidgetEditorDialog({ item, onClose, onRemove, onSaved }: P
           ) : (
             <div className="flex flex-col gap-4">
               <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wide text-faint">Name</span>
+                <span className="text-[12.5px] font-semibold text-faint">Name</span>
                 <input value={title} onChange={(e) => setTitle(e.target.value)} className={inputClass} placeholder="Widget name" />
               </label>
 
               {isAddonCatalog && (
                 <div className="flex flex-col gap-3 rounded-xl border border-border p-4">
-                  <span className="text-xs font-semibold uppercase tracking-wide text-faint">External catalog</span>
+                  <span className="text-[12.5px] font-semibold text-faint">External catalog</span>
                   <label className="flex flex-col gap-1.5">
                     <span className="text-xs text-muted">Addon manifest id / URL</span>
                     <input value={addonId} onChange={(e) => setAddonId(e.target.value)} className={inputClass} />
@@ -246,7 +246,7 @@ export function PresetWidgetEditorDialog({ item, onClose, onRemove, onSaved }: P
               {isCollectionsRow && (
                 <div className="flex flex-col gap-2 rounded-xl border border-border p-4">
                   <div className="flex items-center">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-faint">{entries.length} tiles</span>
+                    <span className="text-[12.5px] font-semibold text-faint">{entries.length} tiles</span>
                     <Button
                       size="sm"
                       variant="ghost"
@@ -288,7 +288,7 @@ export function PresetWidgetEditorDialog({ item, onClose, onRemove, onSaved }: P
                           </select>
                         </div>
                         <p className={`truncate text-[10px] ${entry.source ? 'text-muted' : 'text-amber-400/80'}`}>
-                          {entry.source ? entry.source.addonCatalog.catalogId : 'No source — placeholder tile'}
+                          {entry.source ? entry.source.addonCatalog.catalogId : 'No source (placeholder tile)'}
                         </p>
                       </div>
                       <div className="flex flex-none flex-col gap-1">
@@ -302,7 +302,7 @@ export function PresetWidgetEditorDialog({ item, onClose, onRemove, onSaved }: P
               )}
 
               <p className="text-xs text-faint">
-                A re-import or the app's Save &amp; Publish updates this row in place — matched by the widget's id, not its name.
+                A re-import or the app's Save &amp; Publish updates this row in place. It matches by the widget's id, not its name.
               </p>
             </div>
           )}

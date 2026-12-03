@@ -92,7 +92,6 @@ export default function LandingPage() {
         )}
         <div className="relative mx-auto max-w-[1240px] px-5 md:px-8">
           <div className="intro relative z-[2] max-w-[600px]">
-            <p className="kicker">Curated streaming for the whole household</p>
             <h1 className="mt-5 text-[clamp(44px,5.6vw,80px)] font-extrabold leading-[.95] tracking-[-.045em]">
               Turn the dial.<br /><span className="tone-text">Something good</span><br />is on.
             </h1>
@@ -102,7 +101,6 @@ export default function LandingPage() {
 
             <div className="mt-8 max-w-[480px] border-t border-white/10 pt-5" aria-live="polite">
               <div className="flex items-center gap-2 text-[13px] text-muted">
-                <i className="h-[7px] w-[7px] rounded-full bg-[var(--tone)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--tone)_22%,transparent)] transition-colors duration-700" />
                 Tuned to
               </div>
               <div className={`poster-swap mt-1.5 font-display text-[30px] font-bold leading-tight tracking-[-.02em] ${swap ? 'is-out' : ''}`}>{shown?.name}</div>
@@ -142,7 +140,7 @@ export default function LandingPage() {
             {strip.map((p) => (
               <span key={p.label} className="inline-flex items-center gap-2">
                 {p.icon}{p.label}
-                {p.soon && <em className="rounded border border-border-strong px-1.5 py-0.5 font-mono text-[10px] not-italic text-faint">soon</em>}
+                {p.soon && <em className="rounded border border-border-strong px-1.5 py-0.5 text-[11.5px] not-italic text-faint">Soon</em>}
               </span>
             ))}
           </div>
@@ -169,7 +167,6 @@ export default function LandingPage() {
           <Reveal className="mb-11">
             <SectionHead
               center
-              kicker="Pricing"
               title="Two plans and an invite."
               lede="Every plan includes the full curated catalog and every device. Cancel any time from Billing."
             />

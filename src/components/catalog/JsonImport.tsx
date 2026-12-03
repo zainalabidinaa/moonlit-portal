@@ -121,7 +121,7 @@ export function JsonImport({ onImport }: Props) {
               className="flex items-center gap-1.5 font-mono text-[11px] text-muted hover:text-text"
             >
               <span>{showAio ? '▼' : '▶'}</span>
-              AIOMetadata config <span className="text-faint">(optional — resolves TMDB Discover catalog IDs)</span>
+              AIOMetadata config <span className="text-faint">(optional, resolves TMDB Discover catalog IDs)</span>
               {discoverMap && <span className="ml-1 rounded-full bg-accent/20 px-2 py-0.5 text-[9px] text-accent">{discoverMap.size} catalogs loaded</span>}
             </button>
             {showAio && (
@@ -134,13 +134,13 @@ export function JsonImport({ onImport }: Props) {
               />
             )}
             {showAio && aioRaw.trim() && !discoverMap && (
-              <p className="mt-1 font-mono text-[11px] text-red-400">Could not parse AIOMetadata config — check the JSON.</p>
+              <p className="mt-1 font-mono text-[11px] text-red-400">Could not read the AIOMetadata config. Check the JSON.</p>
             )}
           </div>
         </div>
 
         <div className="h-fit rounded-2xl border border-border bg-bg2 p-4">
-          <h4 className="mb-3.5 font-mono text-[11px] uppercase tracking-wide text-muted">
+          <h4 className="mb-3.5 text-[12.5px] text-muted">
             Image manifest · {images.length} found
           </h4>
           {images.length === 0 ? (

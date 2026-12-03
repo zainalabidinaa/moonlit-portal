@@ -55,7 +55,7 @@ export function CheckIcon({ className = cls }: { className?: string }) {
 export function StatusPill({ children, now }: { children: React.ReactNode; now?: boolean }) {
   return (
     <span
-      className={`whitespace-nowrap rounded-full border px-2.5 py-1.5 font-mono text-[11px] ${
+      className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-[12.5px] font-medium ${
         now ? 'border-accent/50 bg-accent-light text-accent' : 'border-border-strong text-muted'
       }`}
     >

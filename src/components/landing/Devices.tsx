@@ -22,7 +22,6 @@ export function Devices() {
       <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 md:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
         <Reveal>
           <SectionHead
-            kicker="One account, every screen"
             title="Start on the couch. Finish on the train."
             lede="Native apps where playback matters, the browser everywhere else. Your library follows you."
             className="mb-11"
@@ -43,9 +42,6 @@ export function Devices() {
         </Reveal>
 
         <Reveal delay={120} className="relative min-w-0">
-          <div className="pointer-events-none absolute -inset-x-[10%] -inset-y-[20%]" aria-hidden="true">
-            <img src="/screenshots/mac-home.webp" alt="" className="h-full w-full object-cover opacity-50 blur-[90px] saturate-150" />
-          </div>
           <img
             src="/screenshots/mac-home.webp"
             alt="Axis for Mac: the Home screen with a featured title and a Continue Watching row"

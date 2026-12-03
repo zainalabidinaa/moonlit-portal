@@ -181,7 +181,7 @@ export default function BillingPage() {
                     placeholder="XXXX-XXXX"
                     error={inviteError}
                     disabled={inviteLoading}
-                    className="font-mono uppercase tracking-[.1em]"
+                    className=""
                   />
                   {inviteSuccess && <p className="text-xs text-cyan">{inviteSuccess}</p>}
                   <Button type="submit" loading={inviteLoading} disabled={!inviteCode.trim()} className="w-fit">Redeem invite code</Button>

@@ -42,7 +42,6 @@ export function FeatureBento({ playerBackdrop, playerTitle, continueArt, curated
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <Reveal className="mb-11">
           <SectionHead
-            kicker="Built for the couch"
             title="A player that earns the big screen."
             lede="Native playback, ranked sources and a home screen someone actually designed. The same on every device you sign in from."
           />
@@ -77,7 +76,7 @@ export function FeatureBento({ playerBackdrop, playerTitle, continueArt, curated
                     <b className="block truncate text-sm font-semibold">{c.title}</b>
                     <small className="block text-xs text-muted">{c.sub}</small>
                   </div>
-                  <span className="absolute right-3 top-3 font-mono text-[10px] text-faint">{c.device}</span>
+                  <span className="absolute right-3 top-3 text-[12px] text-faint">{c.device}</span>
                 </div>
               )) : (
                 <p className="px-1 pb-2 text-sm text-faint">Continue watching appears once a household has started something.</p>
@@ -97,7 +96,7 @@ export function FeatureBento({ playerBackdrop, playerTitle, continueArt, curated
                   </span>
                   <span className="text-text">
                     {n}
-                    {kid && <em className="ml-1 rounded bg-accent-light px-1.5 py-px font-mono text-[9.5px] not-italic text-accent">KIDS</em>}
+                    {kid && <em className="ml-1 rounded bg-accent-light px-1.5 py-px text-[11px] font-medium not-italic text-accent">Kids</em>}
                   </span>
                 </div>
               ))}

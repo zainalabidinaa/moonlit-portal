@@ -70,7 +70,7 @@ function AdminSidebar({ counts }: { counts: { invites?: number; support?: number
     <nav aria-label="Admin sections" className="flex gap-1 overflow-x-auto [scrollbar-width:none] lg:sticky lg:top-[calc(var(--nav-h)+24px)] lg:flex-col lg:overflow-visible">
       {groups.map((g) => (
         <div key={g.title} className="contents lg:mt-5 lg:block lg:first:mt-0">
-          <span className="hidden px-3 pb-2 font-mono text-[10.5px] font-medium uppercase tracking-[.16em] text-faint lg:block">
+          <span className="hidden px-3 pb-2 text-[12px] font-medium text-faint lg:block">
             {g.title}
           </span>
           {g.sections.map((s) => {
@@ -79,7 +79,7 @@ function AdminSidebar({ counts }: { counts: { invites?: number; support?: number
               <NavLink key={s.to} to={s.to} className={link}>
                 {s.label}
                 {badge && (
-                  <i className="rounded-full bg-accent-light px-1.5 py-0.5 font-mono text-[10.5px] not-italic text-accent">{badge}</i>
+                  <i className="rounded-full bg-accent-light px-1.5 py-0.5 text-[11.5px] font-medium not-italic tabular-nums text-accent">{badge}</i>
                 )}
               </NavLink>
             );
@@ -98,7 +98,6 @@ export function AppShell({ children, wide = true }: { children: React.ReactNode;
 
   return (
     <div className="relative isolate flex min-h-screen flex-col overflow-x-clip bg-bg">
-      {isAdminArea && <div className="aurora-haze -z-10 !h-[520px] opacity-60" aria-hidden="true" />}
       <Navbar wide={isAdminArea} />
       <div className="h-[var(--nav-h)]" aria-hidden="true" />
       {isAdminArea ? (

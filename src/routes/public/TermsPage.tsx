@@ -2,7 +2,7 @@ import LegalPage from './LegalPage';
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms and conditions" label="Terms">
+    <LegalPage title="Terms and conditions">
       <section>
         <h2>Introduction and acceptance</h2>
         <p>These Terms and Conditions (the “Terms”) govern your access to and use of the Axis applications, website and related features provided by Axis (the “Services”). The Services do not include any server you choose to connect, as Axis does not own or provide that server. References to “Axis”, “we”, “us” and “our” mean the provider of the Services; references to “you” and “your” mean the person accessing or using them.</p>

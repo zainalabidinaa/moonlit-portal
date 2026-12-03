@@ -162,7 +162,7 @@ export default function CardGeneratorPage() {
   }, [bgDataUrl, bgOpacity, topGradient, vignette, title, titleFont, titleSize, titleY, subtitle, subtitleColor, subtitleSize, bodyFont, accentColor]);
 
   const inputClass = 'w-full bg-surface border border-border rounded-lg px-3 py-2 text-text text-sm placeholder-faint focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors';
-  const labelClass = 'block text-xs font-medium text-muted uppercase tracking-wider mb-1';
+  const labelClass = 'block text-[12.5px] font-medium text-muted mb-1';
 
   return (
     <div className="min-h-screen bg-bg text-text">
@@ -215,7 +215,7 @@ export default function CardGeneratorPage() {
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-bold">Cover Generator</h2>
             <button onClick={handleDownload}
-              className="px-4 py-2 bg-accent text-[#06101f] font-semibold rounded-lg shadow-glow hover:bg-accent-2 transition-colors text-sm">
+              className="px-4 py-2 bg-accent text-[#06101f] font-semibold rounded-lg hover:bg-accent-2 transition-colors text-sm">
               Download PNG
             </button>
           </div>

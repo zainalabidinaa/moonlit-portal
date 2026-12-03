@@ -279,7 +279,7 @@ export function ImportWidgetsDialog({ presetId, presetName, tab, startSortOrder,
                           {tree.folders.length} folder{tree.folders.length === 1 ? '' : 's'} · {sourceCount} source{sourceCount === 1 ? '' : 's'}
                         </span>
                       </span>
-                      <span className="ml-auto flex-none rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted">
+                      <span className="ml-auto flex-none rounded-full bg-surface-2 px-2 py-0.5 text-[12.5px] font-semibold text-muted">
                         Collection
                       </span>
                     </button>
@@ -322,7 +322,7 @@ export function ImportWidgetsDialog({ presetId, presetName, tab, startSortOrder,
                         <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all ${on ? 'left-[18px]' : 'left-0.5'}`} />
                       </span>
                       <span className="truncate text-text">{widget.title}</span>
-                      <span className={`ml-auto flex-none whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${isRow ? 'bg-accent-light text-accent' : 'bg-surface-2 text-muted'}`}>
+                      <span className={`ml-auto flex-none whitespace-nowrap rounded-full px-2 py-0.5 text-[12.5px] font-semibold ${isRow ? 'bg-accent-light text-accent' : 'bg-surface-2 text-muted'}`}>
                         {label}
                       </span>
                     </button>
@@ -332,7 +332,7 @@ export function ImportWidgetsDialog({ presetId, presetName, tab, startSortOrder,
                   <div key={`skipped-${title}-${index}`} className="flex items-center gap-3 border-t border-border px-3.5 py-2 text-sm opacity-60">
                     <span className="h-5 w-9 flex-none" />
                     <span className="truncate text-muted">{title}</span>
-                    <span className="ml-auto flex-none rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted">
+                    <span className="ml-auto flex-none rounded-full bg-surface-2 px-2 py-0.5 text-[12.5px] font-semibold text-muted">
                       Skipped
                     </span>
                   </div>

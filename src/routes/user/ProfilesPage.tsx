@@ -82,14 +82,14 @@ export default function ProfilesPage() {
             >
               <span className="grid h-[84px] w-[84px] place-items-center rounded-full border border-dashed border-border-strong text-[26px] font-light text-faint group-hover:border-accent group-hover:text-accent">+</span>
               <b className="text-sm font-semibold">Add profile</b>
-              <small className="font-mono text-[10px] tracking-[.06em] text-faint">{limit === null ? 'NO LIMIT' : `${limit - profiles.length} LEFT`}</small>
+              <small className="text-[12.5px] text-faint">{limit === null ? 'NO LIMIT' : `${limit - profiles.length} LEFT`}</small>
             </button>
           )}
           {atLimit && !editMode && (
             <div className="grid justify-items-center gap-2.5 rounded-2xl border border-dashed border-border px-2.5 py-[18px] text-center opacity-55">
               <span className="grid h-[84px] w-[84px] place-items-center rounded-full border border-dashed border-border text-[26px] font-light text-faint">+</span>
               <b className="text-sm font-semibold">Add profile</b>
-              <small className="font-mono text-[10px] tracking-[.06em] text-faint">LIMIT REACHED</small>
+              <small className="text-[12.5px] text-faint">Limit reached</small>
             </div>
           )}
         </div>

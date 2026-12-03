@@ -123,7 +123,7 @@ export default function LoginPage() {
             {error && <p className="text-xs text-red-400">{error}</p>}
             {success && <p className="text-xs text-cyan">{success}</p>}
             <Glow className="w-full"><Button type="submit" loading={loading} className="w-full">Sign in</Button></Glow>
-            <div className="flex items-center gap-3 text-xs uppercase tracking-[.1em] text-faint before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">or</div>
+            <div className="flex items-center gap-3 text-[12.5px] text-faint before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">or</div>
             <Button type="button" variant="ghost" onClick={handleMagicLink} disabled={loading} className="w-full">Email me a sign-in link</Button>
             <p className="text-[13px] text-faint">
               <button type="button" onClick={() => { setShowReset(!showReset); setResetSent(false); setError(''); }} className="text-muted hover:text-text">

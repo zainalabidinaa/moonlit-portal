@@ -201,7 +201,7 @@ export function CollectionTree({
           <span className="hidden flex-none items-center gap-1 group-hover:flex" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => (node.kind === 'collection' ? onToggleCollectionEnabled(node.id, node.enabled === false) : onToggleFolderEnabled(node.id, node.enabled === false))}
-              title={node.enabled === false ? 'Disabled — click to enable' : 'Enabled — click to disable'}
+              title={node.enabled === false ? 'Disabled. Click to enable.' : 'Enabled. Click to disable.'}
               className="rounded px-1 font-mono text-[9px] text-faint hover:text-text"
             >
               {node.enabled === false ? 'off' : 'on'}
@@ -209,7 +209,7 @@ export function CollectionTree({
             {(parentOf[node.key] ?? null) !== null && (
               <button
                 onClick={() => (node.kind === 'collection' ? onUnnestCollection(node.id) : onUnnestFolder(node.id))}
-                title="Remove from parent — back to top level"
+                title="Move back to the top level"
                 className="rounded px-1 font-mono text-[9px] text-faint hover:text-red-400"
               >
                 ✕
@@ -234,7 +234,7 @@ export function CollectionTree({
   return (
     <div>
       <div className="mb-2 flex items-center justify-between px-1">
-        <span className="font-mono text-[10px] uppercase tracking-wide text-faint">
+        <span className="text-[12.5px] text-faint">
           {collections.length} collections · drag to reorder or nest
         </span>
         <button onClick={onAddCollection} className="font-mono text-[10px] text-accent hover:underline">+ new</button>

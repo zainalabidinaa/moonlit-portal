@@ -34,7 +34,7 @@ function ShowcaseCard({ c, delay, fan }: { c: CollectionPreview; delay: number; 
           </div>
         )}
         <div className="absolute inset-x-[22px] bottom-[22px]">
-          <p className="text-xs font-semibold uppercase tracking-[.12em] text-muted">
+          <p className="text-[12.5px] font-semibold text-muted">
             {count > 1 ? `${count} groups` : 'Collection'}
           </p>
           <strong className="mt-1.5 block text-[26px] font-semibold leading-[1.05] tracking-tight">{c.name}</strong>
@@ -56,7 +56,6 @@ export function CollectionsShowcase({ collections, posters }: { collections: Col
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <Reveal className="mb-9 flex flex-wrap items-end justify-between gap-5">
           <SectionHead
-            kicker="The catalog"
             title="Collections, not an infinite scroll."
             lede="Open one and start at the top. Updated by the curators every week."
           />

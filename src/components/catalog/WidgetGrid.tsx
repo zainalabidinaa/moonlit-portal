@@ -252,7 +252,7 @@ function CardShell({
     >
       <div className="flex items-center gap-2.5 px-4 pt-3.5">
         <span className="w-5 font-mono text-[11px] text-faint">{String(index + 1).padStart(2, '0')}</span>
-        <span className={`rounded-[5px] border px-1.5 py-0.5 font-mono text-[10.5px] tracking-[.06em] ${TONE[tone]}`}>{kind}</span>
+        <span className={`rounded-[5px] border px-1.5 py-0.5 text-[12px] ${TONE[tone]}`}>{kind}</span>
         {badge}
         <span className="ml-auto flex items-center gap-0.5">
           <button type="button" onClick={(e) => { e.stopPropagation(); onMoveUp?.(); }} disabled={!onMoveUp} title="Move earlier" aria-label="Move earlier" className={iconBtn}>↑</button>
@@ -376,7 +376,7 @@ function WidgetCard({
         kind={label}
         tone="generic"
         badge={item.adminOnly ? (
-          <span className="rounded-[5px] border border-red-400/40 bg-red-400/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-red-300" title="This widget depends on an add-on. Users never see add-on sources, so it will be empty for them.">Admin-only</span>
+          <span className="rounded-[5px] border border-red-400/40 bg-red-400/10 px-1.5 py-0.5 text-[12.5px] text-red-300" title="This widget depends on an add-on. Users never see add-on sources, so it will be empty for them.">Admin-only</span>
         ) : undefined}
         footer={
           <>
@@ -442,7 +442,7 @@ function WidgetCard({
       kind={isFolderWidget ? 'Hub' : 'Collection'}
       tone="collection"
       badge={collection.status === 'draft' ? (
-        <span className="rounded-[5px] border border-fuchsia-400/40 bg-fuchsia-400/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-fuchsia-300">Draft</span>
+        <span className="rounded-[5px] border border-fuchsia-400/40 bg-fuchsia-400/10 px-1.5 py-0.5 text-[12.5px] text-fuchsia-300">Draft</span>
       ) : undefined}
       footer={
         <>
@@ -505,7 +505,7 @@ function WidgetCard({
               onClick={() => onToggleSourceArt?.(cardItem, !sourceArtOn)}
               aria-pressed={sourceArtOn}
               title={sourceArtOn
-                ? 'Tiles preview each folder’s own sources — click for the default TMDB genre art'
+                ? 'Tiles preview each folder’s own sources. Click for the default TMDB genre art.'
                 : 'Show each folder’s own source artwork on the genre tiles (needed for genres TMDB art can’t resolve, e.g. Arabic names) instead of the default TMDB genre art'}
               className={pill(sourceArtOn)}
             >

@@ -7,7 +7,7 @@ import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import type { InviteCode } from '../../types';
-import { adminKicker, adminTitle, adminLede, adminSelect } from '../../components/admin/AdminUI';
+import { adminTitle, adminLede, adminSelect } from '../../components/admin/AdminUI';
 import { Loader } from '../../components/ui/Loader';
 
 // `redeemed_streams` is the redeemer's LIVE profile state, not the code's
@@ -167,14 +167,13 @@ export default function InvitesPage() {
       <div>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className={adminKicker}>People</p>
             <h1 className={`mt-2 ${adminTitle}`}>Invites</h1>
             <p className={adminLede}>Codes that give someone Friends &amp; Family access. Each works once and can carry an expiry.</p>
           </div>
         </div>
 
         <div className="mb-6 surface-raised rounded-2xl p-5">
-          <p className="mb-4 text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">New invite</p>
+          <p className="mb-4 text-[12.5px] font-semibold text-muted">New invite</p>
           <div className="flex flex-wrap items-end gap-4">
             <label className="grid gap-1.5">
               <span className="text-xs text-muted">Access lasts</span>
@@ -226,7 +225,7 @@ export default function InvitesPage() {
           <Card className="p-4 mb-6 flex items-center gap-3 border-accent">
             <div className="flex-1">
               <p className="text-xs text-muted mb-1">New invite code</p>
-              <p className="text-xl font-mono font-bold text-accent tracking-widest">{lastGenerated}</p>
+              <p className="text-xl font-bold text-accent">{lastGenerated}</p>
             </div>
             <Button size="sm" variant="secondary" onClick={() => copyCode(lastGenerated)}>Copy</Button>
           </Card>
@@ -245,12 +244,12 @@ export default function InvitesPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Code</th>
-                  <th className="px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Status</th>
-                  <th className="px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Used by</th>
-                  <th className="px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Role duration</th>
-                  <th className="px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Code expires</th>
-                  <th className="px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Created</th>
+                  <th className="px-4 py-3 text-left text-[12.5px] font-semibold text-muted">Code</th>
+                  <th className="px-4 py-3 text-left text-[12.5px] font-semibold text-muted">Status</th>
+                  <th className="px-4 py-3 text-left text-[12.5px] font-semibold text-muted">Used by</th>
+                  <th className="px-4 py-3 text-left text-[12.5px] font-semibold text-muted">Role duration</th>
+                  <th className="px-4 py-3 text-left text-[12.5px] font-semibold text-muted">Code expires</th>
+                  <th className="px-4 py-3 text-left text-[12.5px] font-semibold text-muted">Created</th>
                   <th className="px-4 py-3" />
                 </tr>
               </thead>

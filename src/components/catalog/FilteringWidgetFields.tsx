@@ -75,7 +75,7 @@ function Chip({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-xs font-semibold uppercase tracking-wide text-faint">{label}</span>
+      <span className="text-[12.5px] font-semibold text-faint">{label}</span>
       {children}
     </label>
   )
@@ -153,7 +153,7 @@ export function FilteringWidgetFields({
         <p className="text-[11px] text-faint">
           “Trending Today/This Week”, “Now Playing”, “Currently Airing” and “Airing Today” are
           TMDB&apos;s own curated lists. They take no filters: only the period, the next air-date
-          window and the row limit apply — genres, keywords, rating and vote floors are ignored
+          window and the row limit apply. Genres, keywords, rating and vote floors are ignored
           for those orderings.
         </p>
       </Field>
@@ -342,7 +342,7 @@ export function FilteringWidgetFields({
       </div>
 
       <div className="rounded-xl border border-border px-4 py-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-faint">Preview</p>
+        <p className="text-[12.5px] font-semibold text-faint">Preview</p>
         <p className="mt-1 text-sm text-text">{filteringSummary(query)}</p>
         <p className="mt-2 break-words font-mono text-[11px] leading-relaxed text-faint">{query}</p>
       </div>

@@ -176,12 +176,12 @@ export function WidgetEditor({ collectionId, initialFolderId, onBack }: Props) {
         />
       ) : (
         <div className="mb-5 rounded-xl border border-dashed border-border-strong bg-surface p-3 text-[12.5px] text-faint">
-          Part of <span className="font-semibold text-text">{collection.name}</span>. Only the widget's own root has tabs, publish state, and reuse — everything nested here inherits that.
+          Part of <span className="font-semibold text-text">{collection.name}</span>. Only the widget's own root has tabs, publish state, and reuse; everything nested here inherits that.
         </div>
       )}
 
       {/* A folder's own direct content sources and its sub-folders aren't
-          mutually exclusive — Horror can have its own addon catalogs AND a
+          mutually exclusive: Horror can have its own addon catalogs AND a
           "Slashers"/"Supernatural" sub-folder underneath, both live at once.
           Shown for any non-root folder, regardless of whether it has
           children yet. */}
@@ -208,7 +208,7 @@ export function WidgetEditor({ collectionId, initialFolderId, onBack }: Props) {
       )}
 
       {!isRoot && currentChildren.length > 0 && (
-        <p className="mb-2.5 mt-6 font-mono text-[10px] uppercase tracking-widest text-faint">Sub-folders</p>
+        <p className="mb-2.5 mt-6 text-[12.5px] text-faint">Sub-folders</p>
       )}
 
       {currentChildren.length === 0 && addFolderActions}
@@ -246,9 +246,9 @@ function RootHeader({
 }) {
   const [name, setName] = useState(collection.name);
   const rootFolderCount = rootChildren.length;
-  const kindLabel = rootFolderCount === 0 ? 'Empty — add a folder to give it content'
-    : rootFolderCount === 1 ? 'Single row — passes through as one content row'
-    : 'Hub — multiple root folders, group-tile row';
+  const kindLabel = rootFolderCount === 0 ? 'Empty. Add a folder to give it content.'
+    : rootFolderCount === 1 ? 'Single row, shown as one content row'
+    : 'Hub: several root folders in a row of group tiles';
   // Every current child shares the widget's own shape (matches how the
   // on-device apps actually read it — CatalogRepository's groupTileShape
   // takes the *first* root folder's tile_shape for the whole row), so
@@ -270,11 +270,11 @@ function RootHeader({
         </div>
         <div className="flex flex-none items-center gap-2">
           <span
-            className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide ${
-              collection.status === 'published'
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                : 'border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-400'
-            }`}
+            className={`rounded-full border px-2.5 py-1 text-[12.5px] ${
+ collection.status === 'published'
+ ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+ : 'border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-400'
+ }`}
           >
             {collection.status}
           </span>
@@ -291,7 +291,7 @@ function RootHeader({
 
       <div className="flex flex-wrap gap-6">
         <div>
-          <p className="mb-1.5 font-mono text-[10px] uppercase tracking-widest text-faint">Appears on tabs</p>
+          <p className="mb-1.5 text-[12.5px] text-faint">Appears on tabs</p>
           <div className="flex gap-1.5">
             {TABS.map(({ id, label }) => {
               const { ios, mac } = TAB_FLAG[id];
@@ -313,7 +313,7 @@ function RootHeader({
 
         {rootFolderCount > 0 && (
           <div>
-            <p className="mb-1.5 font-mono text-[10px] uppercase tracking-widest text-faint">Tile shape</p>
+            <p className="mb-1.5 text-[12.5px] text-faint">Tile shape</p>
             <TileShapePicker value={groupShape} onChange={onSetGroupShape} />
           </div>
         )}
@@ -344,7 +344,7 @@ function FolderBody({
   const sourceCount = (id: string) => (catalogsByFolder[id]?.length ?? 0) + (sourcesByFolder[id]?.length ?? 0);
   const contentLabel = (id: string) => {
     const n = sourceCount(id);
-    return n > 0 ? `Content row · ${n} source${n === 1 ? '' : 's'}` : 'Empty — no sources yet';
+    return n > 0 ? `Content row · ${n} source${n === 1 ? '' : 's'}` : 'Empty, no sources yet';
   };
 
   return (
@@ -739,9 +739,9 @@ function TileShapePicker({ value, onChange, size = 'md' }: { value: string; onCh
           key={shape}
           title={shape}
           onClick={() => onChange(shape)}
-          className={`font-mono uppercase tracking-wide transition-colors ${size === 'sm' ? 'px-1.5 py-0.5 text-[9px]' : 'px-2.5 py-1 text-[10px]'} ${
-            (value || 'poster') === shape ? 'bg-accent-light text-accent' : 'text-muted hover:text-text'
-          }`}
+          className={`transition-colors ${size === 'sm' ? 'px-1.5 py-0.5 text-[12.5px]' : 'px-2.5 py-1 text-[12.5px]'} ${
+ (value || 'poster') === shape ? 'bg-accent-light text-accent' : 'text-muted hover:text-text'
+ }`}
         >
           {size === 'sm' ? shape[0] : shape}
         </button>
@@ -819,7 +819,7 @@ function FolderSourceEditor({
   return (
     <div>
       <div className="mb-4">
-        <label htmlFor={`folder-name-${folder.id}`} className="font-mono text-[10px] uppercase tracking-widest text-faint">Folder name</label>
+        <label htmlFor={`folder-name-${folder.id}`} className="text-[12.5px] text-faint">Folder name</label>
         <input
           id={`folder-name-${folder.id}`}
           value={folderName}
@@ -831,7 +831,7 @@ function FolderSourceEditor({
         <p className="mt-1 text-[11px] text-faint">Shown on the app&apos;s tile and as the hub title. Renaming it here renames it everywhere.</p>
       </div>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-faint">Tile shape</p>
+        <p className="text-[12.5px] text-faint">Tile shape</p>
         <div className="flex items-center gap-2">
           <TileShapePicker value={folder.tile_shape} onChange={onSaveShape} />
           <button
@@ -858,7 +858,7 @@ function FolderSourceEditor({
           <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${folder.source_rows ? 'translate-x-4' : 'translate-x-0.5'}`} />
         </button>
       </div>
-      <p className="mb-2 font-mono text-[10px] uppercase tracking-widest text-faint">Content sources</p>
+      <p className="mb-2 text-[12.5px] text-faint">Content sources</p>
       <div className="mb-4 flex flex-col gap-1.5">
         {catalogs.map((c) => {
           const listName = c.filter_params

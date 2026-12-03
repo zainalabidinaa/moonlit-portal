@@ -32,7 +32,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="w-full max-w-lg rounded-2xl border border-red-500/40 bg-surface p-5">
           <p className="mb-1 text-sm font-semibold text-red-400">Something broke while rendering this page</p>
           <p className="mb-3 text-xs text-muted">
-            Copy the message below when reporting it — it is also in the browser console.
+            Copy the message below when you report it. It is also in the browser console.
           </p>
           <pre className="mb-4 max-h-56 overflow-auto rounded-lg border border-border bg-bg p-3 font-mono text-[11.5px] leading-relaxed text-text">
             {this.state.error.message}

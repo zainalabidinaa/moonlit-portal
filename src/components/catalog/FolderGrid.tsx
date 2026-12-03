@@ -34,7 +34,7 @@ export function FolderGrid({
         )}
         <div className="absolute inset-0 flex items-end p-5" style={{ background: 'linear-gradient(0deg,rgba(8,8,10,.92),transparent 60%)' }}>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-accent">Collection backdrop · backdrop_image</p>
+            <p className="text-[12.5px] text-accent">Collection backdrop · backdrop_image</p>
             <h2 className="text-3xl font-semibold tracking-tight">{collection.name}</h2>
           </div>
         </div>
@@ -86,8 +86,8 @@ export function FolderGrid({
                 )}
                 <div className="absolute left-2 top-2 z-[3] flex gap-1.5">
                   {f.focus_gif && <Badge tone="magenta">GIF</Badge>}
-                  {f.hero_video_url && <Badge tone="cyan">VIDEO</Badge>}
-                  {f.title_logo && <Badge>LOGO</Badge>}
+                  {f.hero_video_url && <Badge tone="cyan">Video</Badge>}
+                  {f.title_logo && <Badge>Logo</Badge>}
                 </div>
                 {/* position badge */}
                 <div className="absolute right-2 bottom-2 z-[3] font-mono text-[10px] text-white/40">#{i + 1}</div>
@@ -126,7 +126,7 @@ export function FolderGrid({
                 by clicking into it, not from this compact row. */}
             {children.length > 0 && (
               <div className="mt-1.5 space-y-1 rounded-xl border border-dashed border-border/60 bg-bg2/40 p-1.5">
-                <p className="px-1 font-mono text-[9px] uppercase tracking-wide text-faint">{children.length} nested folder{children.length === 1 ? '' : 's'}</p>
+                <p className="px-1 text-[12.5px] text-faint">{children.length} nested folder{children.length === 1 ? '' : 's'}</p>
                 {children.map((child) => (
                   <button
                     key={child.id}
@@ -157,7 +157,7 @@ function Badge({ children, tone }: { children: React.ReactNode; tone?: 'magenta'
   const toneClass =
     tone === 'magenta' ? 'text-magenta border-magenta/40' : tone === 'cyan' ? 'text-cyan border-cyan/40' : 'text-muted border-border';
   return (
-    <span className={`rounded-md border bg-bg/70 px-1.5 py-1 font-mono text-[9px] tracking-wide backdrop-blur ${toneClass}`}>
+    <span className={`rounded-md border bg-bg/70 px-1.5 py-1 text-[12.5px] backdrop-blur ${toneClass}`}>
       {children}
     </span>
   );

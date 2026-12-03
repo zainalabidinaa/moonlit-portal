@@ -227,7 +227,6 @@ export default function CloudPage() {
       </header>
 
       <section className="relative overflow-hidden px-5 pb-10 pt-12 text-center sm:px-9 sm:pt-16">
-        <div className="pointer-events-none absolute inset-x-0 -top-1/3 h-[120%] bg-[radial-gradient(50%_50%_at_50%_30%,rgba(250,130,77,0.18),transparent_70%)]" />
         <h1 className="relative font-display text-[34px] font-bold leading-[1.06] tracking-tight sm:text-5xl">Your library,<br />ready when you are.</h1>
         <p className="relative mx-auto mt-4 max-w-[520px] text-[15px] text-muted sm:text-[17px]">
           Axis Cloud is Axis's own server, included with Spotlight. Connect it once and your movies and shows are there, with nothing to install or configure.
@@ -257,12 +256,11 @@ export default function CloudPage() {
 
       <section className="mx-auto mt-11 grid max-w-[900px] gap-3.5 px-4 sm:grid-cols-3 sm:px-9">
         {[
-          ['⚡', 'No setup', "No server address or password. Connect once and it's in the app."],
-          ['⟲', 'Picks up where you left off', 'Progress syncs across iPhone, iPad, Mac and Apple TV.'],
-          ['▦', 'Works in other apps', 'Also opens in Jellyfin-compatible apps like Infuse and Swiftfin.'],
-        ].map(([icon, title, body]) => (
+          ['', 'No setup', "No server address or password. Connect once and it's in the app."],
+          ['', 'Picks up where you left off', 'Progress syncs across iPhone, iPad, Mac and Apple TV.'],
+          ['', 'Works in other apps', 'Also opens in Jellyfin-compatible apps like Infuse and Swiftfin.'],
+        ].map(([, title, body]) => (
           <div key={title} className="surface-raised rounded-2xl p-5">
-            <div className="mb-2.5 grid h-8 w-8 place-items-center rounded-[9px] bg-accent/15 text-accent">{icon}</div>
             <b className="block text-[14.5px]">{title}</b>
             <span className="text-[13px] text-muted">{body}</span>
           </div>
@@ -270,7 +268,7 @@ export default function CloudPage() {
       </section>
 
       <section className="mx-auto mt-11 max-w-[640px] px-5 pb-14 sm:px-9">
-        <h4 className="mb-2 text-[13px] uppercase tracking-wide text-faint">Questions</h4>
+        <h4 className="mb-2 text-[13px] text-faint">Questions</h4>
         {[
           ['Does it cost extra?', "No. It's included with Spotlight. There is nothing to buy here."],
           ['Why do I have to connect it?', "So it's only switched on for people who want it. Connecting takes one tap."],

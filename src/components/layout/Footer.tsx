@@ -23,7 +23,7 @@ export function Footer({ wide = false }: { wide?: boolean } = {}) {
           </div>
           {columns.map((c) => (
             <div key={c.title}>
-              <h4 className="mb-3.5 text-[13px] font-semibold uppercase tracking-[.08em] text-muted">{c.title}</h4>
+              <h4 className="mb-3.5 text-[13px] font-semibold text-muted">{c.title}</h4>
               <ul className="flex flex-col gap-2.5 text-[14.5px]">
                 {c.links.map((l) => (
                   <li key={l.label}><Link to={l.to} className="hover:text-accent">{l.label}</Link></li>

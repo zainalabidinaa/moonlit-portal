@@ -48,7 +48,7 @@ export function SourcesTable({ folder, sources, catalogs, onAddSource, onDeleteS
     <div className="flex flex-col gap-8">
       {onRenameFolder ? (
         <div className="-mb-3">
-          <label htmlFor="folder-name" className="font-mono text-[11px] uppercase tracking-widest text-accent">Folder name</label>
+          <label htmlFor="folder-name" className="text-[12.5px] text-accent">Folder name</label>
           <input
             id="folder-name"
             value={folderName}
@@ -60,7 +60,7 @@ export function SourcesTable({ folder, sources, catalogs, onAddSource, onDeleteS
           <p className="mt-1 text-[11px] text-faint">Shown on the app&apos;s tile and as the hub title. Renaming it here renames it everywhere.</p>
         </div>
       ) : (
-        <p className="font-mono text-[11px] uppercase tracking-widest text-accent -mb-4">Folder · {folder.name}</p>
+        <p className="text-[12.5px] text-accent -mb-4">Folder · {folder.name}</p>
       )}
 
       {/* ── Sources ── */}
@@ -106,9 +106,9 @@ export function SourcesTable({ folder, sources, catalogs, onAddSource, onDeleteS
                       </td>
                     )}
                     <td className="p-3">
-                      <span className={`rounded px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wide ${
-                        c.media_type === 'movie' ? 'bg-cyan/10 text-cyan' : 'bg-magenta/10 text-magenta'
-                      }`}>{c.media_type}</span>
+                      <span className={`rounded px-1.5 py-0.5 text-[12.5px] ${
+ c.media_type === 'movie' ? 'bg-cyan/10 text-cyan' : 'bg-magenta/10 text-magenta'
+ }`}>{c.media_type}</span>
                     </td>
                     <td className="p-3 text-right">
                       <button onClick={() => onDeleteCatalog(c.id)} className="font-mono text-[11px] text-faint hover:text-red-400">remove</button>
@@ -180,11 +180,11 @@ export function SourcesTable({ folder, sources, catalogs, onAddSource, onDeleteS
         ) : (
           <table className="w-full border-collapse text-[13px]">
             <thead>
-              <tr className="border-b border-border text-left font-mono text-[10px] uppercase tracking-wide text-faint">
-                <th className="p-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Title</th>
-                <th className="p-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Provider</th>
-                <th className="p-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">TMDB id</th>
-                <th className="p-3 text-left text-[11.5px] font-semibold uppercase tracking-[.06em] text-muted">Type</th>
+              <tr className="border-b border-border text-left text-[12.5px] text-faint">
+                <th className="p-3 text-left text-[12.5px] font-semibold text-muted">Title</th>
+                <th className="p-3 text-left text-[12.5px] font-semibold text-muted">Provider</th>
+                <th className="p-3 text-left text-[12.5px] font-semibold text-muted">TMDB id</th>
+                <th className="p-3 text-left text-[12.5px] font-semibold text-muted">Type</th>
                 <th className="p-3" />
               </tr>
             </thead>
@@ -196,9 +196,9 @@ export function SourcesTable({ folder, sources, catalogs, onAddSource, onDeleteS
                   <td className="p-3 font-mono text-[12px] text-muted">{s.tmdb_id ?? '—'}</td>
                   <td className="p-3">
                     {s.media_type && (
-                      <span className={`rounded px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wide ${
-                        s.media_type === 'movie' ? 'bg-cyan/10 text-cyan' : 'bg-magenta/10 text-magenta'
-                      }`}>{s.media_type}</span>
+                      <span className={`rounded px-1.5 py-0.5 text-[12.5px] ${
+ s.media_type === 'movie' ? 'bg-cyan/10 text-cyan' : 'bg-magenta/10 text-magenta'
+ }`}>{s.media_type}</span>
                     )}
                   </td>
                   <td className="p-3 text-right">

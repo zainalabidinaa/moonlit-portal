@@ -13,8 +13,7 @@
 body{background:var(--bg);color:var(--text);font:15px/1.5 var(--body);margin:0}
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1560px;margin:0 auto}
 header.top{padding-block:28px 18px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line)}
-.kicker{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
-.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.kicker{display:inline-block;font:500 13px/1.3 var(--body);color:var(--muted)}
 h1{font:800 clamp(28px,4vw,44px)/1.02 var(--display);letter-spacing:-.035em;margin:12px 0 6px;text-wrap:balance}
 .sub{color:var(--muted);margin:0;max-width:62ch}
 .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -32,7 +31,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(
 
 .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;padding-block:8px 60px;align-items:start}
 nav.idx{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:18px}
-nav.idx h2{font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 10px}
+nav.idx h2{font:600 12.5px/1 var(--body);color:var(--muted);margin:0 0 6px 10px}
 nav.idx ul{list-style:none;margin:0;padding:0;display:grid;gap:1px}
 nav.idx a{display:flex;justify-content:space-between;gap:8px;color:var(--text);text-decoration:none;padding:7px 10px;border-radius:10px;font-size:14px}
 nav.idx a small{color:var(--muted);font:11px var(--mono)}
@@ -52,7 +51,7 @@ nav.idx .admin h2{color:var(--accent)}
 .frames.only-desktop{grid-template-columns:minmax(0,1fr)}
 .frames.only-phone{grid-template-columns:minmax(0,340px);justify-content:center}
 .frame{min-width:0;display:grid;gap:8px}
-.frame .lbl{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.frame .lbl{font:500 12.5px var(--body);color:var(--muted)}
 .desk .scr{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:78vh;background:var(--shot)}
 .desk .bar{height:26px;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}
 .desk .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
@@ -74,7 +73,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 40px}
 <div class="wrap">
   <header class="top">
     <div>
-      <span class="kicker">Not deployed · sample data</span>
+      <span class="kicker">Not deployed. Sample data.</span>
       <h1>Every Axis page, redesigned</h1>
       <p class="sub">All 23 screens on desktop (1440 wide) and phone (390 wide), admin included. Scroll inside each frame to see the full page.</p>
     </div>
@@ -88,7 +87,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 40px}
   <section class="new" aria-label="What is new in this round">
     <figure><div class="ph"><img src="img/d-phone-menu-open.jpg" alt="Phone menu opened as a glass sheet with a Close pill"></div><figcaption><b>New phone menu</b><span>A “Menu” pill replaces the three lines. It turns into “Close” and opens a glass sheet.</span></figcaption></figure>
     <figure><div class="ph"><img src="img/d-desk-loading.jpg" alt="Admin invites page loading with an animated orb"></div><figcaption><b>Loading orb</b><span>The thinking-orbs spinner from libraries.dev, on every loading state and inside buttons.</span></figcaption></figure>
-    <figure><div class="ph"><img src="img/d-desk-users-search.jpg" alt="Admin users search with a glowing line"></div><figcaption><b>Glow on what matters</b><span>The border-beam light on Start watching, the Spotlight plan, Sign in and admin search while typing.</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/d-desk-users-search.jpg" alt="Admin users search with a glowing line"></div><figcaption><b>Glow on the main actions</b><span>The border-beam light on Start watching, the Spotlight plan, Sign in and admin search while typing.</span></figcaption></figure>
   </section>
 
   <div class="layout">

@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react';
 
 /** Shared class strings so every admin page reads the same. */
-export const adminKicker = 'kicker';
 export const adminTitle = 'mt-3 font-display text-[38px] font-semibold leading-[1.05] tracking-[-.035em] text-text';
 export const adminLede = 'mt-2 max-w-[46em] text-[15px] text-muted';
 export const adminSelect =
   'h-8 rounded-lg border border-white/[.08] bg-white/[.03] px-2.5 text-xs text-text shadow-[inset_0_1px_0_rgba(255,255,255,.03)] outline-none transition-colors hover:border-white/[.14] focus:border-accent/70 disabled:opacity-50';
-export const adminTh = 'px-4 py-3 text-left font-mono text-[10.5px] font-medium uppercase tracking-[.14em] text-faint';
+export const adminTh = 'px-4 py-3 text-left text-[12px] font-medium text-faint';
 
 /** A labelled number, for the summary row at the top of a dashboard. */
 export function StatTile({ label, value, note, tone }: { label: string; value: ReactNode; note?: ReactNode; tone?: 'accent' | 'ok' | 'warn' }) {
@@ -32,7 +31,7 @@ export function FilterChip({ on, onClick, children, count }: { on: boolean; onCl
       }`}
     >
       {children}
-      {count !== undefined && <span className="font-mono text-[10.5px] opacity-70">{count}</span>}
+      {count !== undefined && <span className="text-[12px] tabular-nums opacity-70">{count}</span>}
     </button>
   );
 }
@@ -54,7 +53,6 @@ export function PlanPill({ role, children }: { role: string; children: ReactNode
       className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-[12.5px] font-medium"
       style={{ color: c, background: `color-mix(in srgb, ${c} 10%, transparent)`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${c} 28%, transparent)` }}
     >
-      <i className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />
       {children}
     </span>
   );

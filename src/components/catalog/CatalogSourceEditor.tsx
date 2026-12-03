@@ -160,7 +160,7 @@ export function CatalogSourceEditor({ catalogs, onAdd, onDelete, addons }: Props
       ) : (
         <div className="rounded-2xl border border-accent/20 bg-surface-2 p-4">
           <div className="mb-3 flex items-center justify-between">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
+            <p className="text-[12.5px] text-muted">
               {customMode ? 'Custom catalog id' : 'Select catalog'}
             </p>
             <button
@@ -174,11 +174,11 @@ export function CatalogSourceEditor({ catalogs, onAdd, onDelete, addons }: Props
           {customMode ? (
             <div>
               <p className="mb-3 text-xs text-muted">
-                For a catalog id the manifest doesn't list — e.g. a Moonlit-served synthetic
+                For a catalog id the manifest doesn't list, for example a Moonlit-served synthetic
                 source like <code className="text-accent">tmdb.upcoming</code>, not an
                 AIOMetadata catalog.
               </p>
-              <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-muted">
+              <label className="mb-1.5 block text-[12.5px] text-muted">
                 Catalog id
               </label>
               <input
@@ -188,7 +188,7 @@ export function CatalogSourceEditor({ catalogs, onAdd, onDelete, addons }: Props
                 onChange={(e) => setCustomCatalogId(e.target.value)}
                 className="mb-3 w-full rounded-xl border border-border bg-bg px-3 py-2 font-mono text-[12px] text-text outline-none focus:border-accent placeholder:text-faint"
               />
-              <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-muted">
+              <label className="mb-1.5 block text-[12.5px] text-muted">
                 Type
               </label>
               <select
@@ -200,7 +200,7 @@ export function CatalogSourceEditor({ catalogs, onAdd, onDelete, addons }: Props
                 <option value="series">series</option>
                 <option value="all">all</option>
               </select>
-              <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-muted">
+              <label className="mb-1.5 block text-[12.5px] text-muted">
                 Genre (optional)
               </label>
               <input
@@ -223,7 +223,7 @@ export function CatalogSourceEditor({ catalogs, onAdd, onDelete, addons }: Props
           <>
           {addons && (
             <div className="mb-3">
-              <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-muted">
+              <label className="mb-1.5 block text-[12.5px] text-muted">
                 Addon
               </label>
               <select
@@ -261,11 +261,11 @@ export function CatalogSourceEditor({ catalogs, onAdd, onDelete, addons }: Props
                     selectedCatalogId === c.id ? 'bg-accent-light' : ''
                   }`}
                 >
-                  <span className={`flex-none rounded px-1.5 py-0.5 font-mono text-[9px] uppercase ${
-                    c.type === 'movie' ? 'bg-cyan/10 text-cyan' :
-                    c.type === 'series' ? 'bg-magenta/10 text-magenta' :
-                    'bg-accent/10 text-accent'
-                  }`}>{c.type}</span>
+                  <span className={`flex-none rounded px-1.5 py-0.5 text-[12.5px] ${
+ c.type === 'movie' ? 'bg-cyan/10 text-cyan' :
+ c.type === 'series' ? 'bg-magenta/10 text-magenta' :
+ 'bg-accent/10 text-accent'
+ }`}>{c.type}</span>
                   <span className="flex-1 truncate text-[12px] text-text">{c.name}</span>
                   {selectedCatalogId === c.id && <span className="text-accent text-xs">✓</span>}
                 </button>
@@ -276,7 +276,7 @@ export function CatalogSourceEditor({ catalogs, onAdd, onDelete, addons }: Props
           {/* genre filter — shown only when catalog is selected and has genres */}
           {selectedCatalog && selectedCatalog.genres.length > 0 && (
             <div className="mb-3">
-              <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-muted">
+              <label className="mb-1.5 block text-[12.5px] text-muted">
                 Genre filter{selectedCatalog.genreRequired ? ' (required)' : ''}
               </label>
               <select
@@ -377,17 +377,17 @@ export function SourceRow({ catalog, displayName, addonName, addonUrl, isStale, 
           )}
           {genreRequiredButUnset && (
             <span
-              title="This catalog requires a genre filter and the source has none set — the addon returns almost nothing without one"
+              title="This catalog requires a genre filter and the source has none set. The add-on returns almost nothing without one."
               className="rounded px-1.5 py-0.5 font-mono text-[9px] bg-amber-400/10 text-amber-400"
             >
               genre required
             </span>
           )}
-          <span className={`rounded px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wide ${
-            catalog.media_type === 'movie' ? 'bg-cyan/10 text-cyan' :
-            catalog.media_type === 'series' ? 'bg-magenta/10 text-magenta' :
-            'bg-accent/10 text-accent'
-          }`}>{catalog.media_type}</span>
+          <span className={`rounded px-1.5 py-0.5 text-[12.5px] ${
+ catalog.media_type === 'movie' ? 'bg-cyan/10 text-cyan' :
+ catalog.media_type === 'series' ? 'bg-magenta/10 text-magenta' :
+ 'bg-accent/10 text-accent'
+ }`}>{catalog.media_type}</span>
           {catalog.genre && (
             <span className="rounded px-1.5 py-0.5 font-mono text-[9px] bg-surface border border-border text-muted">
               {catalog.genre}

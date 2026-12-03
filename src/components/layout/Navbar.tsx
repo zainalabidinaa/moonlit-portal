@@ -116,7 +116,7 @@ export function Navbar({ transparent = false, wide = false }: NavbarProps) {
       {session && isAdmin && <NavLink to="/admin/home-presets" className={navClass}>Widgets</NavLink>}
       <NavLink to="/support" className={navClass}>Support</NavLink>
       {session && isAdmin && (
-        <NavLink to="/admin/users" className={({ isActive }) => `${navClass({ isActive })} inline-flex items-center gap-1.5`}><i className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#8fb3ff]" />Admin</NavLink>
+        <NavLink to="/admin/users" className={({ isActive }) => `${navClass({ isActive })} inline-flex items-center gap-1.5`}>Admin</NavLink>
       )}
     </>
   );
@@ -210,7 +210,6 @@ export function Navbar({ transparent = false, wide = false }: NavbarProps) {
               onClick={() => setOpen((v) => !v)}
               className={`menu-pill lg:hidden ${open ? 'is-open' : ''}`}
             >
-              <span className="menu-pill-dots" aria-hidden="true"><i /><i /></span>
               <span className="menu-pill-label">
                 <span>Menu</span>
                 <span>Close</span>
@@ -224,7 +223,6 @@ export function Navbar({ transparent = false, wide = false }: NavbarProps) {
         <>
           <button type="button" aria-label="Close menu" tabIndex={-1} onClick={() => setOpen(false)} className="mobile-sheet-scrim lg:hidden" />
           <nav id="mobile-nav" className="mobile-sheet lg:hidden" aria-label="Mobile">
-            <p className="mb-1 px-3 font-mono text-[10.5px] uppercase tracking-[.16em] text-faint">Navigate</p>
             <div className="flex flex-col gap-0.5 [&>a]:rounded-xl [&>a]:px-3 [&>a]:py-3 [&>a]:text-[17px]">
               {links(true)}
             </div>

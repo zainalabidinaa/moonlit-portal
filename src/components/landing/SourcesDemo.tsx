@@ -16,7 +16,7 @@ export function SourcesDemo() {
             src.top ? 'border-accent/50 bg-accent-light' : 'border-border bg-bg2'
           } ${src.dim ? 'opacity-40' : ''}`}
         >
-          <span className={`rounded-md px-2 py-1 font-mono text-[11px] ${src.top ? 'bg-accent font-medium text-[#06101f]' : 'bg-surface-2 text-muted'}`}>
+          <span className={`rounded-md px-2 py-1 text-[12px] ${src.top ? 'bg-accent font-medium text-[#06101f]' : 'bg-surface-2 text-muted'}`}>
             {src.q}
           </span>
           <div className="min-w-0">

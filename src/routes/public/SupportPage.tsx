@@ -106,7 +106,6 @@ export default function SupportPage() {
 
       <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-[calc(var(--nav-h)+72px)] md:px-8 md:pt-[calc(var(--nav-h)+110px)]">
         <div className="mb-14 grid max-w-[720px] gap-4">
-          <p className="kicker">Support</p>
           <h1 className="text-[clamp(40px,6vw,72px)] font-semibold leading-[1.05]">How can we help?</h1>
           <p className="max-w-[36em] text-lg text-muted">
             A person reads every message. Tell us what happened and on which device, and we will get back to you by email. Prefer your own mail app? Write to{' '}

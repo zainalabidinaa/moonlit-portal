@@ -92,7 +92,7 @@ export function CollectionSettings({ collection, folders, allCollections, onSave
         try {
           clone = await cloneCollection(collection.id, null);
         } catch (e: any) {
-          alert(`Couldn't split "${draft.name}" onto its own copy for the ${t} tab: ${e.message}\n\nNothing was saved — fix the issue and try again.`);
+          alert(`Couldn't split "${draft.name}" onto its own copy for the ${t} tab: ${e.message}\n\nNothing was saved. Fix the issue and try again.`);
           return;
         }
         const clonePatch: Partial<Collection> = {};
@@ -180,7 +180,7 @@ export function CollectionSettings({ collection, folders, allCollections, onSave
 
   const inputClass =
     'w-full rounded-lg border border-border bg-bg px-2.5 py-1.5 font-mono text-[10.5px] text-muted outline-none focus:border-accent';
-  const labelClass = 'mb-1 block font-mono text-[10px] uppercase tracking-widest text-faint';
+  const labelClass = 'mb-1 block text-[12.5px] text-faint';
 
   return (
     <div>
@@ -188,15 +188,15 @@ export function CollectionSettings({ collection, folders, allCollections, onSave
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-accent">
+            <p className="text-[12.5px] text-accent">
               Collection · {collection.name}
             </p>
             <span
-              className={`rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest ${
-                collection.status === 'published'
-                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                  : 'border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-400'
-              }`}
+              className={`rounded-full border px-2 py-0.5 text-[12.5px] ${
+ collection.status === 'published'
+ ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+ : 'border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-400'
+ }`}
             >
               {collection.status}
             </span>
@@ -229,7 +229,7 @@ export function CollectionSettings({ collection, folders, allCollections, onSave
           <div className="p-3.5">
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="text-[13px] font-semibold text-text">Backdrop</span>
-              <span className="flex-none rounded border border-accent/30 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wide text-accent">
+              <span className="flex-none rounded border border-accent/30 px-1.5 py-0.5 text-[12.5px] text-accent">
                 backdrop_image
               </span>
             </div>
@@ -262,11 +262,11 @@ export function CollectionSettings({ collection, folders, allCollections, onSave
               <button
                 key={mode}
                 onClick={() => set('view_mode', mode)}
-                className={`flex-1 rounded-md border px-1 py-1.5 font-mono text-[9px] uppercase tracking-wide transition-colors ${
-                  draft.view_mode === mode
-                    ? 'border-accent bg-accent-light text-accent'
-                    : 'border-border text-muted hover:border-accent/40'
-                }`}
+                className={`flex-1 rounded-md border px-1 py-1.5 text-[12.5px] transition-colors ${
+ draft.view_mode === mode
+ ? 'border-accent bg-accent-light text-accent'
+ : 'border-border text-muted hover:border-accent/40'
+ }`}
               >
                 {mode.split('_').pop()}
               </button>
@@ -282,18 +282,18 @@ export function CollectionSettings({ collection, folders, allCollections, onSave
               <button
                 key={status}
                 onClick={() => set('status', status)}
-                className={`flex-1 rounded-md border px-1 py-1.5 font-mono text-[9px] uppercase tracking-wide transition-colors ${
-                  draft.status === status
-                    ? 'border-accent bg-accent-light text-accent'
-                    : 'border-border text-muted hover:border-accent/40'
-                }`}
+                className={`flex-1 rounded-md border px-1 py-1.5 text-[12.5px] transition-colors ${
+ draft.status === status
+ ? 'border-accent bg-accent-light text-accent'
+ : 'border-border text-muted hover:border-accent/40'
+ }`}
               >
                 {status}
               </button>
             ))}
           </div>
           <p className="mt-1.5 text-[11px] text-faint">
-            Draft work is invisible everywhere until published — safe to build here.
+            Draft work is hidden everywhere until you publish it, so you can build here safely.
           </p>
 
           {/* Display section */}
@@ -307,11 +307,11 @@ export function CollectionSettings({ collection, folders, allCollections, onSave
               <button
                 key={label}
                 onClick={() => set('display_section', value)}
-                className={`flex-1 rounded-md border px-1 py-1.5 font-mono text-[9px] uppercase tracking-wide transition-colors ${
-                  draft.display_section === value
-                    ? 'border-accent bg-accent-light text-accent'
-                    : 'border-border text-muted hover:border-accent/40'
-                }`}
+                className={`flex-1 rounded-md border px-1 py-1.5 text-[12.5px] transition-colors ${
+ draft.display_section === value
+ ? 'border-accent bg-accent-light text-accent'
+ : 'border-border text-muted hover:border-accent/40'
+ }`}
               >
                 {label}
               </button>
@@ -344,7 +344,7 @@ export function CollectionSettings({ collection, folders, allCollections, onSave
                 <tr>
                   <th />
                   {['Home', 'Movies', 'Series'].map((t) => (
-                    <th key={t} className="font-mono text-[9px] font-normal uppercase tracking-widest text-faint">{t}</th>
+                    <th key={t} className="text-[12.5px] font-normal text-faint">{t}</th>
                   ))}
                 </tr>
               </thead>
@@ -354,7 +354,7 @@ export function CollectionSettings({ collection, folders, allCollections, onSave
                   ['Mac', 'show_mac_home', 'show_mac_movies', 'show_mac_series'],
                 ] as const).map(([label, ...keys]) => (
                   <tr key={label}>
-                    <td className="font-mono text-[9px] uppercase tracking-widest text-faint">{label}</td>
+                    <td className="text-[12.5px] text-faint">{label}</td>
                     {keys.map((key) => (
                       <td key={key} className="text-center">
                         <button
@@ -383,7 +383,7 @@ export function CollectionSettings({ collection, folders, allCollections, onSave
 
       {/* Export section */}
       <div className="mt-8">
-        <h3 className="mb-1 font-mono text-[11px] uppercase tracking-widest text-muted">Export JSON</h3>
+        <h3 className="mb-1 text-[12.5px] text-muted">Export JSON</h3>
         <p className="mb-4 text-[12px] text-faint">
           Downloads a BEST-format JSON that can be re-imported via the JSON tab.
         </p>

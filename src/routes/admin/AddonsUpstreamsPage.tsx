@@ -9,7 +9,7 @@ import { DragHandle } from '../../components/ui/DragHandle';
 import { Badge } from '../../components/ui/Badge';
 import { AddonWidgetsDialog } from '../../components/catalog/AddonWidgetsDialog';
 import type { InstalledAddon } from '../../types';
-import { adminKicker, adminTitle, adminLede } from '../../components/admin/AdminUI';
+import { adminTitle, adminLede } from '../../components/admin/AdminUI';
 import { Loader } from '../../components/ui/Loader';
 
 // Bundled on every device regardless of what's in `installed_addons` — see
@@ -184,7 +184,6 @@ export default function AddonsUpstreamsPage() {
       <div className="max-w-2xl">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className={adminKicker}>Catalog</p>
             <h1 className={`mt-2 ${adminTitle}`}>Add-ons &amp; upstreams</h1>
             <p className={adminLede}>
               Admin only. Add-ons feed the server's copied lists and stream lookups behind the scenes;
@@ -248,7 +247,7 @@ export default function AddonsUpstreamsPage() {
             (see BUILTIN_ADDON_NAMES above) — shown read-only so they aren't mistaken
             for "no add-ons installed". */}
         <div className="mb-2">
-          <p className="text-xs font-medium text-muted uppercase tracking-wide">Built-in</p>
+          <p className="text-[12.5px] font-medium text-muted">Built-in</p>
         </div>
         <div className="flex flex-col gap-2 mb-6">
           {Object.values(BUILTIN_ADDON_NAMES).map(name => (
@@ -263,7 +262,7 @@ export default function AddonsUpstreamsPage() {
 
         {addons.length > 0 && (
           <div className="mb-2">
-            <p className="text-xs font-medium text-muted uppercase tracking-wide">Your add-ons</p>
+            <p className="text-[12.5px] font-medium text-muted">Your add-ons</p>
           </div>
         )}
 
@@ -302,7 +301,7 @@ export default function AddonsUpstreamsPage() {
                 {role === 'admin' && (
                   <label
                     className="flex items-center gap-1.5 text-xs cursor-pointer select-none shrink-0"
-                    title="This addon provides streams — only users whose invite code included stream addons will receive it"
+                    title="This addon provides streams. Only users whose invite code included stream addons will receive it"
                   >
                     <input
                       type="checkbox"

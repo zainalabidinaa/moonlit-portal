@@ -38,7 +38,7 @@ export function LanguageHubRailsEditor({ iso, languageName }: { iso: string; lan
 
   return (
     <div className="mt-6 border-t border-dashed border-border-strong pt-5">
-      <p className="mb-1 font-mono text-[10px] uppercase tracking-widest text-faint">
+      <p className="mb-1 text-[12.5px] text-faint">
         TMDB Discover Rails — {languageName}
       </p>
       <p className="mb-3 text-[11.5px] text-faint">

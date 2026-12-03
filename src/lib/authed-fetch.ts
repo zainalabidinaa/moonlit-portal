@@ -12,7 +12,7 @@ export class SessionExpiredError extends Error {
 
 const SESSION_READ_TIMEOUT_MS = 10_000;
 const REQUEST_TIMEOUT_MS = 20_000;
-const TIMEOUT_MESSAGE = 'The request timed out — check your connection and try again.';
+const TIMEOUT_MESSAGE = 'The request timed out. Check your connection and try again.';
 
 /** Races a promise against a timer so a stalled await surfaces as an error
  *  instead of leaving a page stuck on "Loading…" forever. */
@@ -36,7 +36,7 @@ export async function authedFetchJson<T>(
   const headers = await withTimeout(
     authHeaders(init.headers ?? {}),
     timeouts.sessionMs ?? SESSION_READ_TIMEOUT_MS,
-    'Could not read your session — please refresh the page and sign in again.',
+    'Could not read your session. Refresh the page and sign in again.',
   );
 
   const controller = new AbortController();

@@ -71,7 +71,7 @@ export async function fetchAddonManifest(url: string): Promise<AddonManifestInfo
   try {
     response = await fetch(url);
   } catch {
-    throw new Error("Couldn't reach that add-on's manifest — check the URL, or that host may block browser fetches.");
+    throw new Error("Couldn't reach that add-on's manifest. Check the URL; the host may also block requests from browsers.");
   }
   if (!response.ok) throw new Error(`That manifest returned HTTP ${response.status}.`);
 

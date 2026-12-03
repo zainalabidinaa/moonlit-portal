@@ -124,7 +124,7 @@ export default function SignupPage() {
       {tab === 'invite' ? (
         inviteStep === 'form' ? (
           <form onSubmit={handleReviewInvite} className="grid gap-4">
-            <Input id="code" label="Invite code" value={code} onChange={e => setCode(e.target.value)} placeholder="XXXX-XXXX" required className="font-mono uppercase tracking-[.1em]" />
+            <Input id="code" label="Invite code" value={code} onChange={e => setCode(e.target.value)} placeholder="XXXX-XXXX" required className="" />
             <Input id="email" label="Email" type="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" />
             <Input id="password" label="Password" type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="new-password" />
             {error && <p className="text-xs text-red-400">{error}</p>}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppShell } from '../../components/layout/AppShell';
-import { adminKicker, adminLede, adminTitle } from '../../components/admin/AdminUI';
+import { adminLede, adminTitle } from '../../components/admin/AdminUI';
 import { Button } from '../../components/ui/Button';
 import { supabase } from '../../lib/supabase';
 import type { SupportRequest } from '../../types';
@@ -174,7 +174,6 @@ export default function SupportRequestsPage() {
     <AppShell>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className={adminKicker}>People</p>
           <h1 className={`mt-2 ${adminTitle}`}>Support</h1>
           <p className={adminLede}>{waiting ? `${waiting} ${waiting === 1 ? 'conversation needs' : 'conversations need'} a reply.` : 'All conversations are answered.'}</p>
         </div>

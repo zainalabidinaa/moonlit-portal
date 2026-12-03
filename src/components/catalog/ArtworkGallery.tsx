@@ -70,8 +70,8 @@ export function ArtworkGallery({ folder, onBack, onSave }: Props) {
     <div>
       <div className="mb-5 flex items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-widest text-accent">Folder · {folder.name}</p>
-          <p className="mt-1 text-sm text-muted">Every image slot Axis renders for this folder — set a URL and preview instantly.</p>
+          <p className="text-[12.5px] text-accent">Folder · {folder.name}</p>
+          <p className="mt-1 text-sm text-muted">Every image slot Axis renders for this folder. Set a URL to preview it.</p>
         </div>
         <div className="flex flex-none gap-2">
           <Button variant="ghost" size="sm" onClick={onBack}>‹ Folders</Button>
@@ -101,16 +101,16 @@ export function ArtworkGallery({ folder, onBack, onSave }: Props) {
           <div className="p-3.5">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-[13px] font-semibold text-text">Display</span>
-              <span className="rounded border border-accent/30 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wide text-accent">tile_shape</span>
+              <span className="rounded border border-accent/30 px-1.5 py-0.5 text-[12.5px] text-accent">tile_shape</span>
             </div>
             <div className="flex gap-1.5">
               {TILE_SHAPES.map((shape) => (
                 <button
                   key={shape}
                   onClick={() => set('tile_shape', shape)}
-                  className={`flex-1 rounded-md border px-1 py-1.5 font-mono text-[9px] uppercase tracking-wide transition-colors ${
-                    draft.tile_shape === shape ? 'border-accent bg-accent-light text-accent' : 'border-border text-muted hover:border-accent/40'
-                  }`}
+                  className={`flex-1 rounded-md border px-1 py-1.5 text-[12.5px] transition-colors ${
+ draft.tile_shape === shape ? 'border-accent bg-accent-light text-accent' : 'border-border text-muted hover:border-accent/40'
+ }`}
                 >
                   {shape.slice(0, 4)}
                 </button>
@@ -153,7 +153,7 @@ function ArtworkSlot({ slot, value, onChange }: { slot: Slot; value: string; onC
       <div className="p-3.5">
         <div className="mb-2 flex items-center justify-between gap-2">
           <span className="text-[13px] font-semibold text-text">{slot.label}</span>
-          <span className="flex-none rounded border border-accent/30 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wide text-accent">{slot.field}</span>
+          <span className="flex-none rounded border border-accent/30 px-1.5 py-0.5 text-[12.5px] text-accent">{slot.field}</span>
         </div>
         <input
           value={value}

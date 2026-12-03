@@ -45,8 +45,7 @@ export function PlayerDemo({ backdrop, title = 'Tonight on Axis', subtitle = 'Di
             <strong className="block text-lg font-semibold tracking-tight text-white">{title}</strong>
             <small className="text-[12.5px] text-white/65">{subtitle}</small>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[.08em] text-white backdrop-blur">
-            <i className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#8fb3ff]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-1.5 text-[12px] text-white backdrop-blur">
             4K Dolby Vision
           </span>
         </div>
@@ -72,9 +71,9 @@ export function PlayerDemo({ backdrop, title = 'Tonight on Axis', subtitle = 'Di
         {badges.map((b) => (
           <span
             key={b}
-            className={`relative overflow-hidden rounded-md border px-2.5 py-1.5 font-mono text-[10.5px] tracking-[.06em] ${
-              lit.has(b) ? 'border-accent/45 bg-accent-light text-accent' : 'border-border bg-bg2 text-muted'
-            }`}
+            className={`relative overflow-hidden rounded-md border px-2.5 py-1.5 text-[12px] ${
+ lit.has(b) ? 'border-accent/45 bg-accent-light text-accent' : 'border-border bg-bg2 text-muted'
+ }`}
           >
             {b}
             {lit.has(b) && (
